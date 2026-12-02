@@ -1,9 +1,3 @@
-// [WEBMAYS COPYRIGHT - Todos os direitos reservados (Torres Beauty Academy @TorresBeautyAcademy)]
-// [AI-FILE-PURPOSE]: Secao "Resultados": carrossel de videos verticais (9:16) com lightbox, grade de fotos de antes e depois e CTA para o WhatsApp.
-// [AI-DO-NOT-BREAK]: O ID "resultados" e alvo da navegacao. Videos e fotos vem de CASES_CONTENT (siteContent.js).
-// Videos nunca carregam antes da interacao: o card mostra so o poster (lazy) e o <video> recebe src no 1o hover (desktop)
-// ou abre direto no modal (toque). O modal usa <dialog> nativo: foco preso, ESC fecha, e o Lenis para enquanto ele esta aberto.
-
 import { useCallback, useEffect, useRef, useState } from "react";
 import { CASES_CONTENT, CONTACT_INFO } from "../../data/siteContent";
 import { useSmoothScroll } from "../../context/SmoothScrollContext";
@@ -12,16 +6,11 @@ import { BigPlayIcon, ChevronRight, CloseIcon, WhatsAppIcon } from "../ui/Icons"
 
 const CAN_HOVER_QUERY = "(hover: hover) and (pointer: fine)";
 
-/**
- * [AI-COMPONENT]: ReelCard
- * @description Card 9:16 com poster e icone de play, sem legenda. No desktop toca mudo no hover; o clique abre o modal.
- */
 function ReelCard({ item, label, onOpen }) {
   const videoRef = useRef(null);
   const [previewSrc, setPreviewSrc] = useState(null);
   const [isPreviewing, setIsPreviewing] = useState(false);
 
-  // Toca assim que o src entra (1o hover) e a cada novo hover
   useEffect(() => {
     if (isPreviewing) videoRef.current?.play().catch(() => {});
   }, [isPreviewing, previewSrc]);
@@ -87,10 +76,6 @@ function ReelCard({ item, label, onOpen }) {
   );
 }
 
-/**
- * [AI-COMPONENT]: ReelLightbox
- * @description Player vertical em tela cheia. Fecha com ESC, botao ou clique fora do video; o video desmonta ao fechar.
- */
 function ReelLightbox({ item, onClose }) {
   const dialogRef = useRef(null);
   const { lenis } = useSmoothScroll();
@@ -105,7 +90,6 @@ function ReelLightbox({ item, onClose }) {
     return () => {
       lenis?.start();
       document.documentElement.classList.remove("has-modal-open");
-      // Devolve o foco ao card que abriu o video
       if (trigger instanceof HTMLElement) trigger.focus({ preventScroll: true });
     };
   }, [item, lenis]);
@@ -125,7 +109,6 @@ function ReelLightbox({ item, onClose }) {
         onClose();
       }}
       onClick={(e) => {
-        // Clique no fundo (fora do player) fecha
         if (e.target === e.currentTarget || e.target.classList.contains("results-lightbox-stage")) onClose();
       }}
     >
@@ -149,10 +132,6 @@ function ReelLightbox({ item, onClose }) {
   );
 }
 
-/**
- * [AI-COMPONENT]: CasesSection
- * @example <CasesSection />
- */
 export function CasesSection() {
   const reelsRef = useRef(null);
   const reelAnimationRef = useRef(null);
@@ -166,7 +145,6 @@ export function CasesSection() {
 
   const closeLightbox = useCallback(() => setOpenItem(null), []);
 
-  // Setas do carrossel: desabilita nas pontas
   const updateReelEdges = () => {
     const track = reelsRef.current;
     if (!track) return;
@@ -180,8 +158,6 @@ export function CasesSection() {
     return () => window.removeEventListener("resize", updateReelEdges);
   }, []);
 
-  // Animacao suave das setas: nao usa o "smooth" nativo, que briga com o scroll-snap e da "tranco".
-  // Anima scrollLeft com easing ate a posicao de snap de um card (o snap e desligado so durante a animacao).
   const cancelReelAnimation = useCallback(() => {
     if (reelAnimationRef.current) {
       cancelAnimationFrame(reelAnimationRef.current);
@@ -197,7 +173,6 @@ export function CasesSection() {
     if (!track) return;
     cancelReelAnimation();
 
-    // Posicao de scrollLeft em que cada card fica alinhado onde o scroll-snap o alinharia
     const styles = getComputedStyle(track);
     const snapOffset = parseFloat(styles.scrollPaddingLeft) || 0;
     const trackLeft = track.getBoundingClientRect().left;
@@ -208,7 +183,6 @@ export function CasesSection() {
     const start = track.scrollLeft;
     const maxScroll = track.scrollWidth - track.clientWidth;
     const desired = start + direction * track.clientWidth * 0.8;
-    // Cards na direcao do clique; escolhe o que fica mais perto de ~80% da largura visivel
     const candidates = positions.filter((pos) => (direction > 0 ? pos > start + 8 : pos < start - 8));
     const best = candidates.length
       ? candidates.reduce((a, b) => (Math.abs(b - desired) < Math.abs(a - desired) ? b : a))
@@ -240,8 +214,6 @@ export function CasesSection() {
     reelAnimationRef.current = requestAnimationFrame(step);
   };
 
-  // No celular a grade de fotos vira trilho: acompanha o item visivel para os indicadores.
-  // Os itens tem larguras diferentes (seguem a proporcao de cada foto), entao busca o mais proximo da borda esquerda.
   const handleScroll = () => {
     const gallery = galleryRef.current;
     if (!gallery) return;
@@ -256,7 +228,6 @@ export function CasesSection() {
         index = i;
       }
     });
-    // No fim do trilho o ultimo item nunca chega a borda esquerda: marca-o como ativo
     if (gallery.scrollLeft + gallery.clientWidth >= gallery.scrollWidth - 4) index = total - 1;
     setActiveIndex(index);
     if (gallery.scrollLeft > 8) setHasSwiped(true);
@@ -277,7 +248,6 @@ export function CasesSection() {
         </div>
       </div>
 
-      {/* Carrossel de videos verticais */}
       <div className="results-reels-wrap reveal">
         <div
           ref={reelsRef}
@@ -316,7 +286,6 @@ export function CasesSection() {
         </div>
       </div>
 
-      {/* Fotos de antes e depois: grade no desktop, trilho no celular */}
       <div
         ref={galleryRef}
         className={`results-gallery ${hasSwiped ? "has-swiped" : ""}`}
@@ -340,7 +309,6 @@ export function CasesSection() {
                 decoding="async"
               />
             ) : (
-              /* Espaco reservado para a foto: mesmo formato do card final */
               <div className="results-item-placeholder" role="img" aria-label={CASES_CONTENT.placeholderLabel}>
                 <span className="results-reel-placeholder-mark" aria-hidden="true">TORRES</span>
                 <span className="results-reel-placeholder-text">{CASES_CONTENT.placeholderLabel}</span>
@@ -350,7 +318,6 @@ export function CasesSection() {
         ))}
       </div>
 
-      {/* Navegacao do trilho: so aparece no celular (ver results.css) */}
       <div className="container results-nav reveal">
         <span className={`results-swipe-hint ${hasSwiped ? "is-hidden" : ""}`} aria-hidden="true">
           {CASES_CONTENT.swipeHint}

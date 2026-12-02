@@ -1,12 +1,7 @@
-// [WEBMAYS COPYRIGHT - Todos os direitos reservados (Torres Beauty Academy @TorresBeautyAcademy)]
-// [AI-FILE-PURPOSE]: Hook que gerencia o scrollspy e sincroniza a seção ativa na viewport tanto para desktop quanto para mobile.
-// [AI-DO-NOT-BREAK]: O cálculo monitora os IDs das seções em ordem de leitura ("hero", "procedimentos", "resultados", "sobre", "cursos", "localizacao", "contato") e responde à rolagem de Lenis e nativa.
-
 import { useState, useEffect } from "react";
 import { useLocation } from "react-router";
 import { useSmoothScroll } from "../context/SmoothScrollContext";
 
-// Ordem estrita das seções principais no DOM da HomePage
 const DOM_SECTIONS = [
   "hero",
   "procedimentos",
@@ -18,18 +13,12 @@ const DOM_SECTIONS = [
   "contato"
 ];
 
-/**
- * [AI-HOOK]: useActiveSection
- * @description Detecta em tempo real qual seção o usuário está lendo no scroll na Home.
- * @returns {string} ID da seção ativa correspondente aos links de navegação (ex: "procedimentos", "cursos", "sobre", "localizacao") ou "" se estiver na Hero/topo.
- */
 export function useActiveSection() {
   const [activeSection, setActiveSection] = useState("");
   const location = useLocation();
   const { lenis } = useSmoothScroll();
 
   useEffect(() => {
-    // Fora da Home nao ha secao ativa
     if (location.pathname !== "/") {
       setActiveSection("");
       return;
@@ -42,19 +31,16 @@ export function useActiveSection() {
       const windowHeight = window.innerHeight;
       const docHeight = document.documentElement.scrollHeight;
 
-      // Se o usuário está no topo da página (Hero)
       if (scrollY < 180) {
         setActiveSection("");
         return;
       }
 
-      // Se o usuário alcançou o rodapé da página
       if (windowHeight + scrollY >= docHeight - 80) {
         setActiveSection("localizacao");
         return;
       }
 
-      // Linha de disparo na viewport (abaixo do header)
       const triggerLine = Math.min(220, windowHeight * 0.35);
 
       let matchedId = "";
@@ -64,23 +50,12 @@ export function useActiveSection() {
         if (!el) continue;
 
         const rect = el.getBoundingClientRect();
-        // Se o topo da seção alcançou ou passou da triggerLine
         if (rect.top <= triggerLine) {
           matchedId = id;
         }
       }
 
-      // Normaliza para os targets usados nos menus de navegação
-      let finalTarget = "";
-      if (matchedId === "procedimentos") finalTarget = "procedimentos";
-      else if (matchedId === "resultados") finalTarget = "resultados";
-      else if (matchedId === "sobre") finalTarget = "sobre";
-      else if (matchedId === "cursos") finalTarget = "cursos";
-      else if (matchedId === "avaliacoes") finalTarget = "avaliacoes";
-      else if (matchedId === "localizacao" || matchedId === "contato") finalTarget = "localizacao";
-      // Se matchedId for "hero", finalTarget continua ""
-
-      setActiveSection(finalTarget);
+      setActiveSection(matchedId === "hero" || matchedId === "" ? "" : matchedId === "contato" ? "localizacao" : matchedId);
     };
 
     const handleScroll = () => {
@@ -95,7 +70,6 @@ export function useActiveSection() {
       lenis.on("scroll", handleScroll);
     }
 
-    // Checagem imediata ao montar
     checkActiveSection();
 
     return () => {

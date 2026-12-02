@@ -1,18 +1,6 @@
-// [WEBMAYS COPYRIGHT - Todos os direitos reservados (Torres Beauty Academy @TorresBeautyAcademy)]
-// [AI-FILE-PURPOSE]: Hook que gerencia o estado de scroll da barra de navegação (.is-scrolled) e o recálculo do deslocamento horizontal `--nav-hero-shift`.
-// [AI-DO-NOT-BREAK]: O cálculo geométrico de `--nav-hero-shift` garante que o menu fique posicionado à esquerda no topo e se centralize no scroll.
-
 import { useEffect, useState } from "react";
 import { useSmoothScroll } from "../context/SmoothScrollContext";
 
-/**
- * Hook para controle dinâmico da navbar da Steffani.
- * @param {Object} refs - Referências DOM dos elementos da navbar
- * @param {React.RefObject} refs.navContainerRef - Container geral da navegação
- * @param {React.RefObject} refs.brandLogoRef - Logo da marca à esquerda
- * @param {React.RefObject} refs.desktopNavRef - Lista de links centrais
- * @returns {{ isScrolled: boolean }}
- */
 export function useHeaderScroll({ navContainerRef, brandLogoRef, desktopNavRef }) {
   const [isScrolled, setIsScrolled] = useState(false);
   const { lenis } = useSmoothScroll();
@@ -39,7 +27,7 @@ export function useHeaderScroll({ navContainerRef, brandLogoRef, desktopNavRef }
       const currentShift = matrix.m41;
       const unshiftedNavLeft = (navRect.left - containerRect.left) - currentShift;
       const logoRightRel = logoRect.right - containerRect.left;
-      const minSafeNavLeft = logoRightRel + 36; // Folga mínima sagrada de 36px para nunca colidir com o logo
+      const minSafeNavLeft = logoRightRel + 36;
 
       if (unshiftedNavLeft <= minSafeNavLeft) {
         document.documentElement.style.removeProperty("--nav-hero-shift");

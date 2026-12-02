@@ -1,14 +1,6 @@
-// [WEBMAYS COPYRIGHT - Todos os direitos reservados (Torres Beauty Academy @TorresBeautyAcademy)]
-// [AI-FILE-PURPOSE]: Secao "Localizacao": informacoes de atendimento a esquerda e mapa do Google a direita (empilha no celular).
-// [AI-DO-NOT-BREAK]: O ID "localizacao" e alvo da navegacao e do scrollspy. Endereco e horarios vem de CONTACT_INFO.
-
 import { CONTACT_INFO, LOCATION_CONTENT } from "../../data/siteContent";
 import { EditorialTitle } from "../ui/EditorialTitle";
 
-/**
- * [AI-COMPONENT]: LocationSection
- * @example <LocationSection />
- */
 export function LocationSection() {
   const { labels } = LOCATION_CONTENT;
   const fullAddress = [CONTACT_INFO.address, LOCATION_CONTENT.cityState].filter(Boolean).join(", ");

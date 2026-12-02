@@ -1,16 +1,7 @@
-// [WEBMAYS COPYRIGHT - Todos os direitos reservados (Torres Beauty Academy @TorresBeautyAcademy)]
-// [AI-FILE-PURPOSE]: Botão flutuante 'Voltar ao Topo' elegante no canto inferior direito.
-// [AI-DO-NOT-BREAK]: Aparece suavemente após 350px de rolagem e utiliza o Lenis Smooth Scroll para retorno ao topo.
-
 import { useState, useEffect } from "react";
 import { useSmoothScroll } from "../../context/SmoothScrollContext";
 import { ArrowUpIcon } from "../ui/Icons";
 
-/**
- * [AI-COMPONENT]: BackToTop
- * @description Botão flutuante que permite ao usuário retornar suavemente ao topo da página após a rolagem.
- * @example <BackToTop />
- */
 export function BackToTop() {
   const [showScrollTop, setShowScrollTop] = useState(false);
   const { scrollTo, lenis } = useSmoothScroll();

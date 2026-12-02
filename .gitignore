@@ -17,3 +17,12 @@ secrets*
 Referencias - Steffani/
 docs/scratch/
 *.pdf
+
+# AI tooling / agent configs / skills (local only)
+.agents/
+.claude/
+skills-lock.json
+AI_CONTEXT.md
+docs/
+
+PROJECT_MAP.md

@@ -12,7 +12,7 @@ export default defineConfig({
             if (id.includes("react") || id.includes("react-dom") || id.includes("react-router")) {
               return "vendor-react";
             }
-            if (id.includes("gsap") || id.includes("lenis") || id.includes("motion")) {
+            if (id.includes("lenis") || id.includes("motion")) {
               return "vendor-motion";
             }
             return "vendor";

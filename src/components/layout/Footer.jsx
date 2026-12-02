@@ -1,16 +1,7 @@
-// [WEBMAYS COPYRIGHT - Todos os direitos reservados (Torres Beauty Academy @TorresBeautyAcademy)]
-// [AI-FILE-PURPOSE]: Rodapé editorial institucional com links de navegação, horários de atendimento, contatos e créditos.
-// [AI-STYLE-RULE]: Fundo #262220, tipografia off-white e taupe.
-
 import { CONTACT_INFO, NAV_LINKS, FOOTER_CONTENT } from "../../data/siteContent";
 import { SectionLink } from "../ui/SectionLink";
 import { BrandLogo } from "../ui/BrandLogo";
 
-/**
- * [AI-COMPONENT]: Footer
- * @description Rodapé completo da aplicação consumindo dados centralizados de atendimento e links institucionais.
- * @example <Footer />
- */
 export function Footer() {
   return (
     <footer className="site-footer">

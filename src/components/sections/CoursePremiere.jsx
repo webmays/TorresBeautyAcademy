@@ -1,14 +1,5 @@
-// [WEBMAYS COPYRIGHT - Todos os direitos reservados (Torres Beauty Academy @TorresBeautyAcademy)]
-// [AI-FILE-PURPOSE]: Mini-seção de Destaque e Estreia da Formação "Destrava Brow" (Fadas In Action).
-// [AI-DO-NOT-BREAK]: Steffani 100% centralizada na esfera com gradiente radial, foto no topo no mobile com fade inferior e botão único de lista de espera.
-
 import { UPCOMING_COURSE_DATA, getCourseWhatsappUrl } from "../../data/coursesData";
 
-/**
- * [AI-COMPONENT]: CoursePremiere
- * @description Destaque oficial de estreia do curso Destrava Brow (Fadas In Action) em formato editorial de luxo.
- * @example <CoursePremiere />
- */
 export function CoursePremiere() {
   const waitlistWhatsappUrl = getCourseWhatsappUrl(
     UPCOMING_COURSE_DATA.waitlistButton.whatsappMessage
@@ -21,12 +12,9 @@ export function CoursePremiere() {
         className="upcoming-course-card"
         aria-label="Estreia da nova formação Destrava Brow — Fadas In Action"
       >
-        {/* Arcos Decorativos de Fundo */}
-        {/* Arcos Decorativos de Fundo */}
         <div className="upcoming-arc-bottom-left" aria-hidden="true" />
         <div className="upcoming-glow-ambient" aria-hidden="true" />
 
-        {/* Foto nos 40% da direita (no topo, com fade inferior, no mobile) */}
         <div className="upcoming-visual-stage" aria-hidden="true">
           <img
             src={UPCOMING_COURSE_DATA.image}
@@ -38,7 +26,6 @@ export function CoursePremiere() {
           <div className="upcoming-mobile-bottom-fade" />
         </div>
 
-        {/* Conteúdo Textual Estruturado */}
         <div className="upcoming-card-body">
           <div className="upcoming-eyebrow-wrap">
             <span className="upcoming-eyebrow">{UPCOMING_COURSE_DATA.tag}</span>
@@ -56,7 +43,6 @@ export function CoursePremiere() {
             {UPCOMING_COURSE_DATA.disclaimer}
           </p>
 
-          {/* Botão Único: Entrar na lista de espera */}
           <div className="upcoming-actions-row">
 
             <a

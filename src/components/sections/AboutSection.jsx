@@ -1,14 +1,7 @@
-// [WEBMAYS COPYRIGHT - Todos os direitos reservados (Torres Beauty Academy @TorresBeautyAcademy)]
-// [AI-FILE-PURPOSE]: Secao "Sobre Steffani Torres": retrato, narrativa em primeira pessoa e CTA dourado.
-
 import { ABOUT_CONTENT } from "../../data/siteContent";
 import { SectionLink } from "../ui/SectionLink";
 import { EditorialTitle } from "../ui/EditorialTitle";
 
-/**
- * [AI-COMPONENT]: AboutSection
- * @example <AboutSection />
- */
 export function AboutSection() {
   return (
     <section id="sobre" className="about-section">

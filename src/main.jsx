@@ -1,7 +1,3 @@
-// [WEBMAYS COPYRIGHT - Todos os direitos reservados (Torres Beauty Academy @TorresBeautyAcademy)]
-// [AI-FILE-PURPOSE]: Ponto de entrada do React que inicializa o BrowserRouter, o SmoothScrollProvider e renderiza a App na DOM.
-// [AI-DO-NOT-BREAK]: A ordem dos Providers (BrowserRouter -> SmoothScrollProvider -> App) é necessária para navegação e rolagem suave funcionarem em harmonia.
-
 import React from "react";
 import ReactDOM from "react-dom/client";
 import { BrowserRouter } from "react-router";

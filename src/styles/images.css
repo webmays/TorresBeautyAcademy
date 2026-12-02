@@ -1,15 +1,6 @@
-/* ============================================================================
-   WEBMAYS COPYRIGHT - Todos os direitos reservados (Torres Beauty Academy @TorresBeautyAcademy)
-   ============================================================================
-   [AI-STYLESHEET]: src/styles/images.css
-   [AI-PURPOSE]: Secao de avaliacoes antes da Localizacao. Cabecalho centralizado igual ao da secao Espaco;
-   grade de 1 coluna no celular e 3 a partir de 720px.
-   ============================================================================ */
-
 .images-section {
   background-color: var(--color-white-alabaster);
   padding-block: clamp(3.5rem, 5.5vw, 5.5rem);
-  /* A Localizacao logo abaixo tem o mesmo fundo claro: uma linha sutil separa as duas */
   border-bottom: 1px solid rgba(99, 91, 85, 0.14);
 }
 

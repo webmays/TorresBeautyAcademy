@@ -1,7 +1,3 @@
-// [WEBMAYS COPYRIGHT - Todos os direitos reservados (Torres Beauty Academy @TorresBeautyAcademy)]
-// [AI-FILE-PURPOSE]: Dados reais dos cursos e mentorias da Steffani Torres, extraídos com fidelidade máxima dos PDFs oficiais.
-// [AI-DO-NOT-BREAK]: Todos os botões conectam diretamente ao atendimento oficial da Steffani no WhatsApp com mensagens personalizadas.
-
 import { CONTACT_INFO } from "./siteContent";
 
 export const COURSES_HEADER_DATA = {
@@ -49,9 +45,7 @@ export const COURSES_LIST = [
     title: "Método Brow Boost",
     headline: "A técnica mais desejada e lucrativa para sobrancelhas naturais",
     description: "Curso intensivo em 1 dia (das 9h às 19h) para formar especialistas em Brow Lamination. Domine a técnica que realça a essência única dos fios naturais com segurança, biossegurança e resultados duradouros que encantam clientes.",
-    // Foto nova (curso-browboost(novo).jpeg) convertida para webp 1400x2096, em retrato
     image: "/images/cursos/curso-browboost-v2.webp",
-    // Proporcao real da foto: o card assume esse formato (em vez do quadrado) e a foto aparece inteira, sem corte
     imageRatio: "1400 / 2096",
     urgencyText: "Turmas Reduzidas • Vagas Limitadas",
     pillars: [
@@ -88,7 +82,6 @@ export const COURSES_LIST = [
     category: "Especialização • Curvatura & Nutrição de Cílios",
     title: "Meu Primeiro Lash | Curso de Lash Lifting",
     headline: "Uma nova habilidade, novas oportunidades e mais possibilidades de faturamento!",
-    // description aceita texto unico ou lista de paragrafos (CourseSection renderiza um <p> por item)
     description: [
       "Para quem já atua na área da beleza, o Lash Lifting é a oportunidade de ampliar os serviços, fidelizar clientes e aumentar o faturamento, combinando perfeitamente com procedimentos como o Brow Lamination.",
       "E para quem deseja ingressar no mercado da beleza, é uma excelente porta de entrada para conquistar as primeiras clientes e construir uma nova fonte de renda.",
@@ -125,10 +118,6 @@ export function getCourseWhatsappUrl(message) {
   return `${base}?text=${encodeURIComponent(message)}`;
 }
 
-/**
- * [AI-DATA]: UPCOMING_COURSE_DATA
- * @description Dados oficiais da mini-seção de estreia do curso Destrava Brow (Fadas In Action) em formato idêntico ao modelo de referência.
- */
 export const UPCOMING_COURSE_DATA = {
   id: "destrava-brow",
   badge: "Fadas In Action",
@@ -144,5 +133,4 @@ export const UPCOMING_COURSE_DATA = {
   image: "/images/cursos/nova-formacao.webp",
   imageAlt: "Steffani Torres — Nova Formação Destrava Brow (Fadas In Action)"
 };
-
 

@@ -1,7 +1,3 @@
-// [WEBMAYS COPYRIGHT - Todos os direitos reservados (Torres Beauty Academy @TorresBeautyAcademy)]
-// [AI-FILE-PURPOSE]: Menu lateral deslizante (Drawer) para dispositivos móveis com animações Framer Motion e molas elásticas.
-// [AI-DO-NOT-BREAK]: Controla o bloqueio de rolagem do body (`overflow: hidden`) e o pause/start do Lenis smooth scroll.
-
 import { useEffect, useRef } from "react";
 import { animate, stagger } from "motion";
 import { NAV_LINKS, CONTACT_INFO } from "../../data/siteContent";
@@ -14,14 +10,6 @@ const SPRING_DRAWER_OPEN = { type: "spring", stiffness: 280, damping: 28, mass: 
 const SPRING_DRAWER_CLOSE = { type: "spring", stiffness: 340, damping: 32 };
 const SPRING_LINKS = { type: "spring", stiffness: 340, damping: 26 };
 
-/**
- * [AI-COMPONENT]: MobileDrawer
- * @description Gaveta de navegação móvel de alto padrão com animação de stagger e overlay desfocado.
- * @param {Object} props - Propriedades do componente
- * @param {boolean} props.isOpen - Estado de visibilidade da gaveta
- * @param {Function} props.onClose - Função disparada para fechar a gaveta
- * @example <MobileDrawer isOpen={isOpen} onClose={() => setIsOpen(false)} />
- */
 export function MobileDrawer({ isOpen, onClose }) {
   const drawerRef = useRef(null);
   const overlayRef = useRef(null);
@@ -31,17 +19,14 @@ export function MobileDrawer({ isOpen, onClose }) {
 
   const handleNavLinkClick = (e, targetId) => {
     e.preventDefault();
-    // 1. Desbloqueia a rolagem do body e reativa o motor Lenis imediatamente
     document.body.style.overflow = "";
     document.body.classList.remove("drawer-open");
     if (lenis && lenis.isStopped) {
       lenis.start();
     }
 
-    // 2. Fecha a gaveta
     onClose();
 
-    // 3. Executa a rolagem suave garantida após iniciar o fechamento
     setTimeout(() => {
       const el = document.getElementById(targetId);
       if (el) {
@@ -51,9 +36,7 @@ export function MobileDrawer({ isOpen, onClose }) {
       }
       try {
         window.history.replaceState(null, "", `#${targetId}`);
-      } catch {
-        // Ignora silenciosamente
-      }
+      } catch {}
     }, 120);
   };
 

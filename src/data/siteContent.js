@@ -1,8 +1,3 @@
-// [WEBMAYS COPYRIGHT - Todos os direitos reservados (Torres Beauty Academy @TorresBeautyAcademy)]
-// [AI-FILE-PURPOSE]: Centralização absoluta de textos, links de contato e conteúdos de todas as seções (Single Source of Truth).
-// [AI-DO-NOT-BREAK]: Qualquer alteração de texto, número de WhatsApp ou link institucional DEVE ser feita exclusivamente neste arquivo.
-
-// [AI-EDIT-ZONE]: Informações de Contato e Redes Sociais
 export const CONTACT_INFO = {
   whatsappUrl: "https://wa.me/5528999501731",
   whatsappRaw: "https://wa.me/5528999501731",
@@ -20,7 +15,6 @@ export const CONTACT_INFO = {
   ]
 };
 
-// [AI-EDIT-ZONE]: Identidade da Marca
 export const BRAND = {
   name: "TORRES",
   subtitle: "beleza & ensino",
@@ -30,7 +24,6 @@ export const BRAND = {
   metaDescription: "Beleza com naturalidade e ensino de alto padrão. Procedimentos e formações profissionais com Steffani Torres na Torres Beauty Academy."
 };
 
-// [AI-EDIT-ZONE]: Estrutura de Links de Navegação (Desktop, Mobile Drawer & Rodapé)
 export const NAV_LINKS = {
   desktop: [
     { target: "procedimentos", label: "Procedimentos" },
@@ -58,11 +51,9 @@ export const NAV_LINKS = {
   ctaMobile: "Agendar"
 };
 
-// [AI-EDIT-ZONE]: Conteúdo da Hero Section
 export const HERO_CONTENT = {
   eyebrow: "SOBRANCELHAS, CÍLIOS E LÁBIOS",
   title: "TORRES Beauty Academy",
-  // "TORRES" em destaque e "Beauty Academy" menor, na mesma composicao (ver hero.css)
   titleMain: "TORRES",
   titleSub: "Beauty Academy",
   subtitle: "Quem experimenta a experiência Torres Beauty nunca mais quer outra!",
@@ -73,7 +64,6 @@ export const HERO_CONTENT = {
   }
 };
 
-// [AI-EDIT-ZONE]: Conteúdo da Seção Procedimentos
 export const PROCEDURES_HEADER_CONTENT = {
   metaLabel: "PROCEDIMENTOS & PROTOCOLOS",
   title: "Naturalidade com *padrão elevado*",
@@ -83,9 +73,6 @@ export const PROCEDURES_HEADER_CONTENT = {
   cardAction: "Agendar →"
 };
 
-
-
-// [AI-EDIT-ZONE]: Conteúdo da Seção Nosso Espaço (Fotos do Salão em Modo Retrato)
 export const SALON_CONTENT = {
   id: "espaco",
   metaLabel: "NOSSO ESPAÇO",
@@ -120,8 +107,6 @@ export const SALON_CONTENT = {
       id: "04",
       title: "Equipe Especializada",
       desc: "Especialistas qualificadas pela Torres Beauty Academy, prontas para cuidar de você com carinho e excelência.",
-      // TODO: nova imagem. Com image vazio o card mostra o placeholder discreto no mesmo formato 3:4 (SalonSection).
-      // Ao receber a foto: salvar em public/images/espaco/ e preencher image e alt.
       image: "",
       alt: "",
       objectPosition: "center center"
@@ -129,19 +114,11 @@ export const SALON_CONTENT = {
   ]
 };
 
-// [AI-EDIT-ZONE]: Conteúdo da Seção Resultados (vídeos verticais em carrossel + fotos em grade)
 export const CASES_CONTENT = {
   id: "resultados",
   metaLabel: "RESULTADOS REAIS",
   title: "Resultados que *transformam*",
   subtitle: "Transformações reais, feitas aqui, com técnica e cuidado em cada detalhe.",
-  // [AI-EDIT-ZONE]: Vídeos do carrossel. Formato ideal: vertical 9:16, mp4 (H.264) leve + poster jpg/webp do 1º quadro.
-  // TODO: novos vídeos. Os 5 cards abaixo estão vazios (placeholder "Em breve", 9:16), prontos para receber vídeos.
-  // Para preencher um card, salve o mp4 e o poster em public/images/resultados/ e troque { id } por, por exemplo:
-  //   { id: "video-1", src: "/images/resultados/video01.mp4", poster: "/images/resultados/video01-poster.jpg", width: 480, height: 854 }
-  // width/height = dimensões do vídeo. O card segue essa proporção (vertical, quadrado ou horizontal), então o poster
-  // aparece inteiro, sem corte; todos os cards têm a mesma altura. Para ter mais ou menos cards, adicione ou remova linhas.
-  // Sem legenda visível: o leitor de tela anuncia "Vídeo de resultado N" (playLabel/videoAlt abaixo).
   videos: [
     { id: "video-1" },
     { id: "video-2" },
@@ -149,10 +126,6 @@ export const CASES_CONTENT = {
     { id: "video-4" },
     { id: "video-5" }
   ],
-  // [AI-EDIT-ZONE]: Fotos de resultado (grade de 3). Nao repetir fotos dos cards de Procedimentos, hero, cursos ou sobre.
-  // TODO: novas fotos. Os 3 cards estao vazios e aparecem como placeholder discreto ("Em breve", quadrado).
-  // Para preencher: salve a foto em public/images/resultados/ e informe { image, width, height } do card.
-  // width/height definem a proporcao da caixa, entao a foto aparece inteira, sem corte (qualquer proporcao serve).
   cards: [
     { id: "foto-1", image: "", width: 900, height: 900 },
     { id: "foto-2", image: "", width: 900, height: 900 },
@@ -175,12 +148,10 @@ export const CASES_CONTENT = {
   disclaimer: "* Resultados reais de procedimentos realizados no Torres Beauty Academy. Resultados podem variar de acordo com características biológicas individuais."
 };
 
-// [AI-EDIT-ZONE]: Conteúdo da Seção Sobre Steffani
 export const ABOUT_CONTENT = {
   image: "/images/sobre/sobre-steffani.webp",
   imageAlt: "Retrato de Steffani Torres",
   metaLabel: "A ESSÊNCIA POR TRÁS DA MARCA",
-  // A frase de apresentacao e o proprio titulo da secao (o trecho entre asteriscos sai em italico)
   title: "Muito prazer, sou *Steffani Torres.*",
   paragraphs: [
     "Empreendedora, micropigmentadora, educadora e apaixonada por transformar vidas através da beleza e do conhecimento.",
@@ -193,7 +164,6 @@ export const ABOUT_CONTENT = {
   ctaTarget: "contato"
 };
 
-// [AI-EDIT-ZONE]: Conteúdo da Seção Cross-Sell Editorial
 export const CROSS_SELL_CONTENT = {
   metaLabel: "Continue Explorando",
   title: "Outros cuidados que *combinam com você*",
@@ -223,16 +193,11 @@ export const CROSS_SELL_CONTENT = {
   ]
 };
 
-// [AI-EDIT-ZONE]: Secao de Localizacao (mapa do Google + informacoes de atendimento)
-// O endereco e os horarios vem de CONTACT_INFO. O mapa usa "endereco + cityState"; para um pino exato,
-// cole em mapEmbedUrl o link do Google Maps em Compartilhar > Incorporar um mapa (apenas o valor do src).
 export const IMAGES_CONTENT = {
   id: "avaliacoes",
   metaLabel: "AVALIAÇÕES",
   title: "Quem viveu a experiência *recomenda*",
   subtitle: "Veja o carinho e os recados das clientes que já passaram pela Torres Beauty Academy e confiaram no nosso cuidado.",
-  // Para adicionar fotos: coloque o arquivo em public/images/avaliacoes/ e inclua aqui:
-  // { src: "/images/avaliacoes/foto-01.webp", alt: "Descricao da imagem" }
   images: []
 };
 
@@ -248,7 +213,6 @@ export const LOCATION_CONTENT = {
   mapEmbedUrl: ""
 };
 
-// [AI-EDIT-ZONE]: Conteúdo do CTA Final
 export const FINAL_CTA_CONTENT = {
   metaLabel: "Inicie Sua Jornada",
   title: "Agende sua avaliação ou *avance em sua carreira*.",
@@ -263,7 +227,6 @@ export const FINAL_CTA_CONTENT = {
   }
 };
 
-// [AI-EDIT-ZONE]: Conteúdo do Rodapé (Footer)
 export const FOOTER_CONTENT = {
   brandDescription: "Beleza com naturalidade, técnica e ensino profissional de alto padrão.",
   colNavTitle: "Navegação",
@@ -273,7 +236,6 @@ export const FOOTER_CONTENT = {
   credits: "Design & Estratégia Editorial"
 };
 
-// [AI-EDIT-ZONE]: Conteúdo da Página 404
 export const NOT_FOUND_CONTENT = {
   badge: "404",
   title: "Página não encontrada",

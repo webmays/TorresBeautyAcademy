@@ -1,10 +1,5 @@
-// [WEBMAYS COPYRIGHT - Todos os direitos reservados (Torres Beauty Academy @TorresBeautyAcademy)]
-// [AI-FILE-PURPOSE]: Os 13 procedimentos do catalogo TBA exibidos na Home (fonte unica). Textos lapidados a partir de "catalogo TBA.pdf".
-// [AI-DO-NOT-BREAK]: `group` precisa existir em PROCEDURE_GROUPS. Nao repetir aqui fotos usadas na galeria de Resultados.
-
 import { CONTACT_INFO } from "./siteContent";
 
-// [AI-EDIT-ZONE]: Filtros exibidos acima do trilho
 export const PROCEDURE_GROUPS = [
   { id: "todos", label: "Todos" },
   { id: "pacotes", label: "Pacotes Exclusivos" },
@@ -13,7 +8,6 @@ export const PROCEDURE_GROUPS = [
   { id: "avancados", label: "Avançados/Micro" }
 ];
 
-// [AI-EDIT-ZONE]: Procedimentos. Fotos em public/images/procedimentos/ (proporcao 4:5)
 export const PROCEDURES = [
   {
     slug: "glow-relax",
@@ -121,6 +115,5 @@ export const PROCEDURES = [
   }
 ];
 
-/** Link do WhatsApp com a mensagem daquele procedimento. */
 export const getProcedureWhatsappUrl = (title) =>
   `${CONTACT_INFO.whatsappRaw}?text=${encodeURIComponent(`Olá, Steffani! Gostaria de agendar o procedimento ${title}.`)}`;

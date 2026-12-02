@@ -1,18 +1,7 @@
-// [WEBMAYS COPYRIGHT - Todos os direitos reservados (Torres Beauty Academy @TorresBeautyAcademy)]
-// [AI-FILE-PURPOSE]: Seção de Apresentação do Espaço / Ateliê com galeria editorial projetada para fotos em Modo Retrato (3:4).
-// [AI-DO-NOT-BREAK]:
-//  - Proporção 3:4 mantida para receber fotos verticais de smartphones e câmeras.
-//  - Suporte a scroll-snap horizontal no mobile e grade de 4 colunas no desktop.
-//  - Fallback automático para placeholder de luxo enquanto o usuário insere as fotos em public/images/espaco/.
-
 import { useState } from "react";
 import { SALON_CONTENT } from "../../data/siteContent";
 import { EditorialTitle } from "../ui/EditorialTitle";
 
-/**
- * [AI-COMPONENT]: SalonPortraitCard
- * @description Card individual em modo retrato com suporte a imagem real com scrim de legenda ou placeholder elegante.
- */
 function SalonPortraitCard({ photo }) {
   const [isLoaded, setIsLoaded] = useState(false);
   const hasValidImage = Boolean(photo.image);
@@ -33,14 +22,12 @@ function SalonPortraitCard({ photo }) {
             decoding="async"
             onLoad={() => setIsLoaded(true)}
           />
-          {/* Scrim gradiente inferior com legenda */}
           <div className="salon-card-scrim">
             <h3 className="salon-card-caption-title">{photo.title}</h3>
             {photo.desc && <p className="salon-card-caption-desc">{photo.desc}</p>}
           </div>
         </div>
       ) : (
-        /* Placeholder de Luxo caso não haja foto definida */
         <div className="salon-placeholder">
           <div className="salon-placeholder-badge">
             <svg
@@ -69,16 +56,10 @@ function SalonPortraitCard({ photo }) {
   );
 }
 
-/**
- * [AI-COMPONENT]: SalonSection
- * @description Seção do Ateliê / Salão em substituição ao antigo bloco de vídeo, apresentando fotos em modo retrato com requinte editorial.
- * @example <SalonSection />
- */
 export function SalonSection() {
   return (
     <section id={SALON_CONTENT.id || "espaco"} className="salon-section">
       <div className="container">
-        {/* Cabeçalho Editorial Centralizado */}
         <div className="salon-header-centered">
           <div className="meta-label-ornament">
             <span className="ornament-line" aria-hidden="true" />
@@ -90,7 +71,6 @@ export function SalonSection() {
           <p className="salon-subtitle">{SALON_CONTENT.subtitle}</p>
         </div>
 
-        {/* Galeria em Modo Retrato (4 Colunas Desktop / Swipe Horizontal Mobile) */}
         <div className="salon-gallery-grid">
           {SALON_CONTENT.photos.map((photo) => (
             <SalonPortraitCard key={photo.id} photo={photo} />
