@@ -117,3 +117,13 @@
     align-self: stretch;
   }
 }
+
+.location-item a {
+  position: relative;
+}
+
+.location-item a::after {
+  content: "";
+  position: absolute;
+  inset: -12px -4px;
+}

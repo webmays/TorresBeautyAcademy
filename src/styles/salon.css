@@ -3,6 +3,8 @@
   background-color: var(--color-white-porcelain);
   position: relative;
   overflow: hidden;
+  border-top: 1px solid rgba(201, 158, 103, 0.5);
+  box-shadow: 0 -26px 50px -18px rgba(62, 43, 33, 0.38);
 }
 
 @media (max-width: 992px) {

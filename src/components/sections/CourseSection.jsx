@@ -1,5 +1,5 @@
 import { COURSES_HEADER_DATA, COURSES_LIST, getCourseWhatsappUrl } from "../../data/coursesData";
-import { CheckIcon, WhatsAppIcon } from "../ui/Icons";
+import { WhatsAppIcon } from "../ui/Icons";
 import { CoursePremiere } from "./CoursePremiere";
 import { EditorialTitle } from "../ui/EditorialTitle";
 
@@ -73,6 +73,10 @@ export function CourseSection() {
 
                 <div className="course-band-body">
                   <div className="course-band-header">
+                    <div className="course-band-kicker">
+                      <span className="course-band-index" aria-hidden="true">{String(idx + 1).padStart(2, "0")}</span>
+                      <span className="course-band-category">{course.category}</span>
+                    </div>
                     <h3 className="course-band-title">{course.title}</h3>
                     {course.headline && (
                       <p className="course-band-headline">{course.headline}</p>
@@ -86,15 +90,12 @@ export function CourseSection() {
                   <div className="course-value-pillars">
                     <div className="course-pillars-heading-wrap">
                       <span className="course-pillars-heading">Diferenciais e Entrega da Formação:</span>
-                      <span className="course-pillars-line" aria-hidden="true" />
                     </div>
 
                     <div className="course-pillars-grid">
                       {course.pillars.map((pillar, pIdx) => (
                         <div key={pIdx} className="course-pillar-item">
-                          <span className="pillar-check-icon" aria-hidden="true">
-                            <CheckIcon className="w-3.5 h-3.5" />
-                          </span>
+                          <span className="pillar-num" aria-hidden="true">{String(pIdx + 1).padStart(2, "0")}</span>
                           <div className="pillar-text-group">
                             <h4 className="pillar-title">{pillar.title}</h4>
                             <p className="pillar-desc">{pillar.desc}</p>

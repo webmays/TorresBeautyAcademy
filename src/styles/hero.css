@@ -324,3 +324,13 @@
     font-size: 1.08rem;
   }
 }
+
+@media (max-width: 599px) {
+  .hero__portrait-frame {
+    aspect-ratio: 1 / 1.12;
+  }
+
+  .hero__portrait {
+    object-position: 50% 14%;
+  }
+}

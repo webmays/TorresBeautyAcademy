@@ -32,14 +32,6 @@ export function CloseIcon({ className = "w-4 h-4", ...props }) {
   );
 }
 
-export function CheckIcon({ className = "w-4 h-4", ...props }) {
-  return (
-    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className={className} {...props}>
-      <polyline points="20 6 9 17 4 12" />
-    </svg>
-  );
-}
-
 export function ChevronRight({ className = "w-4 h-4", ...props }) {
   return (
     <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className={className} {...props}>

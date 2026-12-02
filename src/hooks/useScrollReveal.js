@@ -25,7 +25,7 @@ function applyStaggerDelay(el) {
   const siblings = Array.from(group.children).filter((c) => c.matches(SELECTOR));
   const index = siblings.indexOf(el);
   if (index > 0) {
-    el.style.setProperty("--reveal-delay", `${Math.min(index * 90, 540)}ms`);
+    el.style.setProperty("--reveal-delay", `${Math.min(index * 60, 300)}ms`);
   }
 }
 
