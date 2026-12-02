@@ -102,14 +102,6 @@ export const SALON_CONTENT = {
       image: "/images/espaco/assets-salao03.webp",
       alt: "Sala de consultoria e avaliação de visagismo do Torres Beauty Academy",
       objectPosition: "center center"
-    },
-    {
-      id: "04",
-      title: "Equipe Especializada",
-      desc: "Especialistas qualificadas pela Torres Beauty Academy, prontas para cuidar de você com carinho e excelência.",
-      image: "",
-      alt: "",
-      objectPosition: "center center"
     }
   ]
 };
@@ -144,6 +136,7 @@ export const CASES_CONTENT = {
     prefilledMessage: "Olá, Steffani! Vi os resultados no site e quero ser a próxima. Pode me ajudar?"
   },
   swipeHint: "Deslize para ver mais",
+  reelsSwipeHint: "Arraste para apreciar os nossos resultados",
   galleryLabel: "Galeria de resultados",
   disclaimer: "* Resultados reais de procedimentos realizados no Torres Beauty Academy. Resultados podem variar de acordo com características biológicas individuais."
 };

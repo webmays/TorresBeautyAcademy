@@ -75,12 +75,10 @@
   scroll-snap-type: x mandatory;
   scroll-padding-inline: var(--reel-pad);
   padding-inline: var(--reel-pad);
-  scrollbar-width: none;
+  padding-bottom: 1.25rem;
+  scrollbar-width: thin;
+  scrollbar-color: var(--accent-gold) transparent;
   overscroll-behavior-x: contain;
-}
-
-.results-reels::-webkit-scrollbar {
-  display: none;
 }
 
 .results-reel {
@@ -185,6 +183,30 @@
   text-transform: uppercase;
 }
 
+.results-reels-hint {
+  display: none;
+  align-items: center;
+  gap: 0.6rem;
+  margin-top: 1rem;
+  font-size: 0.88rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: var(--accent-gold-on-light);
+  transition: opacity 0.4s ease;
+}
+
+@media (max-width: 1023px), (hover: none) {
+  .results-reels-hint {
+    display: flex;
+  }
+}
+
+.results-swipe-arrow {
+  display: inline-block;
+  font-size: 1.1rem;
+  animation: results-arrow 1.4s ease-in-out infinite;
+}
+
 .results-reels-controls {
   display: none;
   justify-content: center;
@@ -233,6 +255,13 @@
 @media (min-width: 1024px) {
   .results-reels-wrap {
     --reel-visible: 4;
+  }
+}
+
+@media (max-width: 1023px) {
+  .results-reels-wrap {
+    --reel-visible: 1.08;
+    --reel-h: min(calc(var(--reel-w9) * 16 / 9), 80svh);
   }
 }
 
@@ -323,23 +352,21 @@ html.has-modal-open {
   display: none;
 }
 
-@media (max-width: 640px) {
+@media (max-width: 1023px) {
   .results-gallery {
     display: flex;
     overflow-x: auto;
     scroll-snap-type: x mandatory;
     scroll-padding-inline: var(--gallery-gutter);
-    scrollbar-width: none;
+    padding-bottom: 1.25rem;
+    scrollbar-width: thin;
+    scrollbar-color: var(--accent-gold) transparent;
     overscroll-behavior-x: contain;
-  }
-
-  .results-gallery::-webkit-scrollbar {
-    display: none;
   }
 
   .results-item {
     flex: 0 0 auto;
-    width: calc(56vw * var(--ratio, 1));
+    width: calc(100vw - 2 * var(--gallery-gutter) - 1.5rem);
     scroll-snap-align: start;
   }
 
@@ -364,16 +391,6 @@ html.has-modal-open {
     letter-spacing: 0.04em;
     color: var(--accent-gold-on-light);
     transition: opacity 0.4s ease;
-  }
-
-  .results-swipe-hint.is-hidden {
-    opacity: 0;
-  }
-
-  .results-swipe-arrow {
-    display: inline-block;
-    font-size: 1.1rem;
-    animation: results-arrow 1.4s ease-in-out infinite;
   }
 
   .results-dots {
@@ -406,6 +423,12 @@ html.has-modal-open {
     width: 18px;
     opacity: 1;
     background: var(--accent-gold-on-light);
+  }
+}
+
+@media (min-width: 641px) and (max-width: 1023px) {
+  .results-item {
+    width: calc((100vw - 2 * var(--gallery-gutter)) * 0.62);
   }
 }
 

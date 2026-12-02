@@ -264,6 +264,13 @@ export function CasesSection() {
           ))}
         </div>
 
+        <div className="container">
+          <p className="results-reels-hint" aria-hidden="true">
+            {CASES_CONTENT.reelsSwipeHint}
+            <span className="results-swipe-arrow">→</span>
+          </p>
+        </div>
+
         <div className="container results-reels-controls">
           <button
             type="button"
@@ -319,7 +326,7 @@ export function CasesSection() {
       </div>
 
       <div className="container results-nav reveal">
-        <span className={`results-swipe-hint ${hasSwiped ? "is-hidden" : ""}`} aria-hidden="true">
+        <span className="results-swipe-hint" aria-hidden="true">
           {CASES_CONTENT.swipeHint}
           <span className="results-swipe-arrow">→</span>
         </span>

@@ -72,7 +72,7 @@
 
 .salon-gallery-grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(3, 1fr);
   gap: clamp(1.2rem, 1.8vw, 1.6rem);
   width: 100%;
 }
@@ -219,6 +219,14 @@
   .salon-gallery-grid {
     grid-template-columns: repeat(2, 1fr);
     gap: 1.5rem;
+  }
+}
+
+@media (min-width: 641px) and (max-width: 1024px) {
+  .salon-portrait-card:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+    width: calc(50% - 0.75rem);
+    justify-self: center;
   }
 }
 
