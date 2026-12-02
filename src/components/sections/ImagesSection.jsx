@@ -1,16 +1,8 @@
-// [WEBMAYS COPYRIGHT - Todos os direitos reservados (Torres Beauty Academy @TorresBeautyAcademy)]
-// [AI-FILE-PURPOSE]: Secao de avaliacoes (imagens) logo antes da Localizacao, com cabecalho editorial igual ao das outras secoes.
-// [AI-DO-NOT-BREAK]: Textos e fotos vem de IMAGES_CONTENT. Com a lista vazia, mostra espacos reservados tracejados.
-
 import { IMAGES_CONTENT } from "../../data/siteContent";
 import { EditorialTitle } from "../ui/EditorialTitle";
 
 const PLACEHOLDER_COUNT = 3;
 
-/**
- * [AI-COMPONENT]: ImagesSection
- * @example <ImagesSection />
- */
 export function ImagesSection() {
   const { images } = IMAGES_CONTENT;
   const items = images.length ? images : Array.from({ length: PLACEHOLDER_COUNT }, () => null);

@@ -1,7 +1,3 @@
-// [WEBMAYS COPYRIGHT - Todos os direitos reservados (Torres Beauty Academy @TorresBeautyAcademy)]
-// [AI-FILE-PURPOSE]: Barra de navegação principal (Header) com logo, links com mola Framer Motion, botão de CTA WhatsApp e botão hambúrguer.
-// [AI-DO-NOT-BREAK]: O hook useHeaderScroll calcula a variável CSS `--nav-hero-shift` e o estado `.is-scrolled` para centralização suave.
-
 import { useRef } from "react";
 import { Link } from "react-router";
 import { BRAND, NAV_LINKS, CONTACT_INFO } from "../../data/siteContent";
@@ -11,14 +7,6 @@ import { BrandLogo } from "../ui/BrandLogo";
 import { useHeaderScroll } from "../../hooks/useHeaderScroll";
 import { useActiveSection } from "../../hooks/useActiveSection";
 
-/**
- * [AI-COMPONENT]: Header
- * @description Cabeçalho fixo sólido editorial com shift dinâmico de links e botão de agendamento acessível.
- * @param {Object} props - Propriedades do componente
- * @param {boolean} props.isDrawerOpen - Indica se o menu mobile está atualmente visível
- * @param {Function} props.onToggleDrawer - Função chamada para abrir/fechar o menu mobile
- * @example <Header isDrawerOpen={isOpen} onToggleDrawer={() => setIsOpen(!isOpen)} />
- */
 export function Header({ isDrawerOpen, onToggleDrawer }) {
   const headerRef = useRef(null);
   const navContainerRef = useRef(null);
@@ -35,15 +23,12 @@ export function Header({ isDrawerOpen, onToggleDrawer }) {
 
   const activeSection = useActiveSection();
 
-
-
   return (
     <header
       ref={headerRef}
       className={`site-header ${isScrolled ? "is-scrolled" : ""}`}
     >
       <div ref={navContainerRef} className="nav-container">
-        {/* [AI-DO-NOT-BREAK]: Logo oficial TORRES / beleza & ensino */}
         <Link
           to="/"
           ref={brandLogoRef}
@@ -53,7 +38,6 @@ export function Header({ isDrawerOpen, onToggleDrawer }) {
           <BrandLogo />
         </Link>
 
-        {/* Menu Desktop */}
         <nav ref={desktopNavRef} aria-label="Navegação desktop">
           <ul className="nav-menu">
             {NAV_LINKS.desktop.map((item) => {
@@ -74,7 +58,6 @@ export function Header({ isDrawerOpen, onToggleDrawer }) {
         </nav>
 
         <div className="nav-actions">
-          {/* [AI-DO-NOT-BREAK]: Botão de Agendamento dourado na Navbar */}
           <a
             href={CONTACT_INFO.whatsappUrl}
             target="_blank"
@@ -88,7 +71,6 @@ export function Header({ isDrawerOpen, onToggleDrawer }) {
             </span>
           </a>
 
-          {/* Botão Hambúrguer Mobile */}
           <button
             type="button"
             className={`mobile-nav-toggle ${isDrawerOpen ? "is-active" : ""}`}

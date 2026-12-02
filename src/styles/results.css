@@ -1,10 +1,3 @@
-/* ============================================================================
-   WEBMAYS COPYRIGHT - Todos os direitos reservados (Torres Beauty Academy @TorresBeautyAcademy)
-   ============================================================================
-   [AI-STYLESHEET]: src/styles/results.css
-   [AI-PURPOSE]: Resultados: carrossel de videos 9:16 com lightbox, fotos em grade 3 colunas (trilho no celular) e CTA.
-   ============================================================================ */
-
 .results-section {
   background-color: var(--bg-light-surface);
   padding-block: clamp(4rem, 7vw, 7rem);
@@ -25,9 +18,6 @@
   color: var(--text-dark-muted);
 }
 
-/* [AI-STYLE-RULE]: Fotos sem corte. Cada item recebe --ratio (largura / altura do proprio arquivo) pelo componente.
-   No desktop, flex-grow proporcional ao --ratio faz todos terem a mesma altura, com a largura de cada um
-   seguindo a proporcao da foto. A caixa tem a mesma proporcao do arquivo, entao object-fit: cover nao corta nada. */
 .results-gallery {
   --gallery-gutter: clamp(1.25rem, 4vw, 3rem);
   display: flex;
@@ -53,7 +43,6 @@
   object-fit: cover;
 }
 
-/* Espaco reservado para foto nova: mesmo estilo discreto do placeholder dos videos */
 .results-item.is-placeholder {
   border: 1px dashed rgba(99, 91, 85, 0.25);
 }
@@ -69,16 +58,8 @@
   color: var(--text-dark-muted);
 }
 
-/* ---------------------------------------------------------------------------
-   Carrossel de videos
-   [AI-STYLE-RULE]: Todos os cards tem a MESMA ALTURA (--reel-h = a de um card 9:16 com ~2,3 visiveis no celular,
-   3 no tablet e 4 no desktop); a largura de cada um segue a proporcao do proprio video (--ratio), entao o poster
-   aparece inteiro, sem corte: vertical fica estreito, quadrado fica mais largo. O trilho usa o mesmo recuo lateral
-   do .container para o 1o card alinhar com o titulo; o ultimo "corta" na borda para sugerir arraste.
-   --------------------------------------------------------------------------- */
 .results-reels-wrap {
   --reel-gutter: clamp(1.25rem, 4vw, 3rem);
-  /* Recuo da faixa ate a coluna do .container; usado no padding E no scroll-padding, para o 1o card alinhar com o titulo */
   --reel-pad: max(var(--reel-gutter), calc((100vw - var(--container-max)) / 2 + var(--reel-gutter)));
   --reel-gap: clamp(0.65rem, 1.2vw, 1.1rem);
   --reel-visible: 2.3;
@@ -132,7 +113,6 @@
   transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-/* O video de previa fica por cima do poster e so aparece enquanto toca */
 .results-reel-media video {
   opacity: 0;
   transition: opacity 0.35s ease;
@@ -178,7 +158,6 @@
   outline-offset: 3px;
 }
 
-/* Placeholder: mesmo formato 9:16, discreto, ate chegar o video real */
 .results-reel.is-placeholder .results-reel-media {
   display: flex;
   flex-direction: column;
@@ -206,7 +185,6 @@
   text-transform: uppercase;
 }
 
-/* Setas: so em telas com mouse; no toque o arraste ja e natural */
 .results-reels-controls {
   display: none;
   justify-content: center;
@@ -264,9 +242,6 @@
   }
 }
 
-/* ---------------------------------------------------------------------------
-   Lightbox: player vertical em tela cheia (<dialog> nativo)
-   --------------------------------------------------------------------------- */
 .results-lightbox {
   width: 100vw;
   max-width: none;
@@ -292,7 +267,6 @@
   padding: clamp(3.5rem, 6vh, 4.5rem) 1rem 1.5rem;
 }
 
-/* O video aparece inteiro (contain): vertical ocupa a altura, horizontal a largura */
 .results-lightbox-video {
   display: block;
   width: auto;
@@ -332,7 +306,6 @@ html.has-modal-open {
   overflow: hidden;
 }
 
-/* CTA ao final da secao */
 .results-cta {
   display: flex;
   justify-content: center;
@@ -364,15 +337,12 @@ html.has-modal-open {
     display: none;
   }
 
-  /* [AI-STYLE-RULE]: Altura fixa de 56vw e largura = altura x --ratio (sem corte). O item mais largo (~1,5:1)
-     ocupa ~85vw, entao o proximo sempre aparece na borda, o sinal mais claro de que da para deslizar. */
   .results-item {
     flex: 0 0 auto;
     width: calc(56vw * var(--ratio, 1));
     scroll-snap-align: start;
   }
 
-  /* Pequeno "empurrao" lateral quando a galeria aparece, ate o usuario deslizar pela primeira vez */
   .results-gallery:not(.has-swiped) .results-item[data-revealed] {
     animation: results-nudge 1.6s cubic-bezier(0.45, 0, 0.25, 1) 1.1s 2;
   }
@@ -411,7 +381,6 @@ html.has-modal-open {
     align-items: center;
   }
 
-  /* Botao com 32px de toque e o ponto desenhado no ::before */
   .results-dot {
     display: grid;
     place-items: center;

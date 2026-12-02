@@ -1,24 +1,14 @@
-// [WEBMAYS COPYRIGHT - Todos os direitos reservados (Torres Beauty Academy @TorresBeautyAcademy)]
-// [AI-FILE-PURPOSE]: Seção de Cursos da Steffani com cabeçalho padrão idêntico a Procedimentos e grade 2x2 uniforme de formações profissionais.
-// [AI-DO-NOT-BREAK]: Todos os botões conectam diretamente ao atendimento oficial da Steffani no WhatsApp com mensagens personalizadas.
-
 import { COURSES_HEADER_DATA, COURSES_LIST, getCourseWhatsappUrl } from "../../data/coursesData";
 import { CheckIcon, WhatsAppIcon } from "../ui/Icons";
 import { CoursePremiere } from "./CoursePremiere";
 import { EditorialTitle } from "../ui/EditorialTitle";
 
-/**
- * [AI-COMPONENT]: CourseSection
- * @description Apresentação das formações profissionais da Steffani em faixas alternadas de alto impacto visual, fotografia dominante e pilares comerciais que vendem.
- * @example <CourseSection />
- */
 export function CourseSection() {
   const generalWhatsappUrl = getCourseWhatsappUrl("Olá Steffani! Tenho interesse em saber mais sobre os cursos oferecidos por você. Gostaria de receber mais informações.");
 
   return (
     <section id="cursos" className="courses-section">
       <div className="container">
-        {/* Cabeçalho Rigorosamente Padrão (Igual à Seção de Procedimentos) */}
         <div className="courses-header-centered">
           <div className="meta-label-ornament">
             <span className="ornament-line" />
@@ -51,15 +41,13 @@ export function CourseSection() {
         </div>
       </div>
 
-      {/* [AI-EDIT-ZONE]: Mini-seção de Destaque e Estreia — Destrava Brow (Fadas In Action) */}
       <CoursePremiere />
 
-      {/* [AI-EDIT-ZONE]: Faixas Horizontais Alternadas (Branca e Marrom) de Ponta a Ponta */}
       <div className="courses-bands-list">
         {COURSES_LIST.map((course, idx) => {
           const courseWhatsappUrl = getCourseWhatsappUrl(course.whatsappMessage);
           const isReversed = idx % 2 === 1;
-          const isDarkTheme = idx % 2 === 1; // Alternância: 0 = Branca, 1 = Marrom, 2 = Branca, 3 = Marrom
+          const isDarkTheme = idx % 2 === 1;
 
           return (
             <article
@@ -68,7 +56,6 @@ export function CourseSection() {
               id={`curso-${course.id}`}
             >
               <div className="container course-band-inner">
-                {/* Mídia Fotográfica da Faixa (quadrada por padrão; com imageRatio assume a proporção da foto) */}
                 <div
                   className="course-band-media"
                   style={course.imageRatio ? { "--media-ratio": course.imageRatio } : undefined}
@@ -84,7 +71,6 @@ export function CourseSection() {
                   <div className="course-media-overlay-subtle" />
                 </div>
 
-                {/* Conteúdo Textual Estruturado da Faixa */}
                 <div className="course-band-body">
                   <div className="course-band-header">
                     <h3 className="course-band-title">{course.title}</h3>
@@ -97,7 +83,6 @@ export function CourseSection() {
                     <p key={pIdx} className="course-band-desc">{par}</p>
                   ))}
 
-                  {/* Pilares Comerciais Expressivos (Sem Cara de Badges / IA) */}
                   <div className="course-value-pillars">
                     <div className="course-pillars-heading-wrap">
                       <span className="course-pillars-heading">Diferenciais e Entrega da Formação:</span>
@@ -119,7 +104,6 @@ export function CourseSection() {
                     </div>
                   </div>
 
-                  {/* Botão de Ação Direta no WhatsApp */}
                   <div className="course-band-action-row">
                     <a
                       href={courseWhatsappUrl}

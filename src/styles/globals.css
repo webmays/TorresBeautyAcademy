@@ -1,13 +1,4 @@
-/* ============================================================================
-   WEBMAYS COPYRIGHT - Todos os direitos reservados (Torres Beauty Academy @TorresBeautyAcademy)
-   ============================================================================
-   [AI-STYLESHEET]: src/styles/globals.css
-   [AI-PURPOSE]: Design System base do projeto Steffani (camada components). Contém layout editorial, botões, container e regras base.
-   [AI-DO-NOT-BREAK]: Manter este arquivo carregado via @layer components no index.css.
-   ============================================================================ */
-
 :root {
-  /* Paleta oficial TORRES (marrons neutros/frios + dourado) */
   --bg-dark-main: #3E2B21;
   --bg-dark-surface: #4A3526;
   --bg-light-main: #F5F3EF;
@@ -18,7 +9,6 @@
   --text-dark-muted: #635B55;
   --accent-gold: #C99E67;
   --accent-gold-hover: #B58952;
-  /* [AI-STYLE-RULE]: #C99E67 sobre fundo claro reprova no WCAG AA; textos dourados em fundo claro usam este token. */
   --accent-gold-on-light: #86673C;
   --border-gold-subtle: rgba(201, 158, 103, 0.28);
   --tone-700: #5C4432;
@@ -26,7 +16,6 @@
   --tone-400: #A5876A;
   --tone-200: #DDC7AC;
 
-  /* Aliases de compatibilidade: apontam para a paleta oficial */
   --color-white: var(--bg-light-main);
   --color-white-pure: var(--text-light);
   --color-white-ivory: var(--bg-light-main);
@@ -53,11 +42,9 @@
   --color-border-dark: rgba(247, 245, 242, 0.15);
   --transition-smooth: 0.25s ease;
   --container-max: 1360px;
-  /* Margem lateral compartilhada por navbar (desktop) e hero: logo e conteudo da hero comecam na mesma linha */
   --site-gutter: clamp(1.25rem, 5vw, 6rem);
 }
 
-/* Reset Moderno */
 *, *::before, *::after {
   box-sizing: border-box;
   margin: 0;
@@ -75,7 +62,6 @@ html {
   }
 }
 
-/* Suporte e Estabilidade de Rolagem Suave (Smooth Scroll) */
 html {
   scroll-behavior: smooth;
 }
@@ -114,7 +100,6 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-/* Tipografia */
 h1, h2, h3, h4, h5 {
   font-family: var(--font-serif);
   font-weight: 500;
@@ -145,7 +130,6 @@ img {
   display: block;
 }
 
-/* Utilitários de Layout */
 .container {
   width: 100%;
   max-width: var(--container-max);
@@ -169,14 +153,6 @@ section[id] {
   scroll-margin-top: 110px;
 }
 
-.divider {
-  height: 1px;
-  background-color: var(--color-border);
-  width: 100%;
-  border: none;
-}
-
-/* Micro-identidade e Labels */
 .meta-label {
   font-family: var(--font-sans);
   font-size: 0.75rem;
@@ -188,15 +164,11 @@ section[id] {
   margin-bottom: 0.85rem;
 }
 
-/* Contraste intratitulo: romano + italico expressivo (ver components/ui/EditorialTitle.jsx) */
 h1 em, h2 em, h3 em, blockquote em {
   font-style: italic;
   font-weight: 400;
 }
 
-/* Botões e Ações Contextuais (Mínimo 54px de área de toque acessível) */
-
-/* Botoes: variantes e cores vivem em src/styles/buttons.css */
 .nav-schedule-icon-wrap {
   display: flex;
   align-items: center;
@@ -222,45 +194,6 @@ h1 em, h2 em, h3 em, blockquote em {
   color: var(--color-brown);
   border-color: var(--color-brown);
 }
-
-/* Placeholders Fotográficos */
-.photo-frame {
-  position: relative;
-  background-color: var(--color-warm-white);
-  border: 1px solid var(--color-border);
-  overflow: hidden;
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-  padding: 1.25rem;
-  width: 100%;
-}
-
-.photo-frame::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background-color: rgba(99, 91, 85, 0.03);
-  pointer-events: none;
-}
-
-.photo-meta {
-  position: relative;
-  z-index: 2;
-  font-size: 0.75rem;
-  color: var(--color-brown);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  font-weight: 600;
-  background: var(--color-off-white);
-  padding: 0.45rem 0.75rem;
-  width: fit-content;
-  border: 1px solid var(--color-border);
-}
-
-/* ==========================================================================
-   NAVBAR & CABEÇALHO (Transparente com borda inferior sutil)
-   ========================================================================== */
 
 .site-header {
   position: fixed;
@@ -288,13 +221,11 @@ h1 em, h2 em, h3 em, blockquote em {
   min-height: clamp(60px, 5.2vw, 76px);
   width: 100%;
   max-width: 100%;
-  /* Acima de 1080px usa a mesma margem da hero (--site-gutter); abaixo, os media queries do fim do arquivo assumem */
   padding-left: var(--site-gutter);
   padding-right: var(--site-gutter);
   transition: min-height 0.35s ease;
 }
 
-/* Logo: TORRES (serif editorial) / beleza & ensino (sans leve). Ver components/ui/BrandLogo.jsx */
 .brand-logo {
   justify-self: start;
   display: inline-block;
@@ -343,7 +274,6 @@ h1 em, h2 em, h3 em, blockquote em {
   transform: translateX(0);
 }
 
-/* Menu Desktop com Distribuição Ampla até a Linha Editorial */
 .nav-menu {
   display: flex;
   align-items: center;
@@ -355,7 +285,6 @@ h1 em, h2 em, h3 em, blockquote em {
   padding: 0;
 }
 
-/* Links Desktop: sublinhado dourado no hover e na secao ativa */
 .nav-link {
   position: relative;
   font-family: var(--font-sans);
@@ -411,7 +340,6 @@ h1 em, h2 em, h3 em, blockquote em {
   gap: 1.25rem;
 }
 
-/* Botão Mobile Hamburger: Linhas Brancas */
 .mobile-nav-toggle {
   display: none;
   background: transparent;
@@ -450,7 +378,6 @@ h1 em, h2 em, h3 em, blockquote em {
   will-change: transform;
 }
 
-/* Mobile Drawer (Controlado por Motion Spring Physics) — Z-Index Máximo */
 .mobile-drawer {
   position: fixed;
   top: 0;
@@ -574,13 +501,11 @@ h1 em, h2 em, h3 em, blockquote em {
   box-shadow: 0 2px 8px rgba(62, 43, 33, 0.2);
 }
 
-/* Item CTA de Agendamento no Drawer Mobile */
 .mobile-nav-cta-item {
   margin-top: 0.75rem;
   padding-top: 1.25rem;
   border-top: 1px solid var(--color-border-subtle);
 }
-
 
 .mobile-drawer-overlay {
   position: fixed;
@@ -596,7 +521,6 @@ h1 em, h2 em, h3 em, blockquote em {
   pointer-events: auto;
 }
 
-/* Ocultar navbar completamente quando o menu móvel estiver aberto para evitar qualquer sobreposição */
 body.drawer-open .site-header {
   opacity: 0 !important;
   pointer-events: none !important;
@@ -604,20 +528,6 @@ body.drawer-open .site-header {
   transform: translateY(-8px) !important;
 }
 
-/* ==========================================================================
-   CONTEÚDO PRINCIPAL
-   ========================================================================== */
-
-/* Hero Section: estilos dedicados em src/styles/hero.css */
-
-
-
-
-
-/* ==========================================================================
-   SEÇÃO DE PROCEDIMENTOS EM DESTAQUE (DESIGN DE CARDS EDITORIAL 2x2)
-   ========================================================================== */
-/* Cabeçalho Rigorosamente Centralizado e Proporcional */
 .meta-label-ornament {
   display: inline-flex;
   align-items: center;
@@ -637,70 +547,6 @@ body.drawer-open .site-header {
   margin-bottom: 0;
 }
 
-/* Procedimento em Vídeo */
-.bg-warm-white {
-  background-color: var(--color-white-alabaster) !important;
-}
-
-.video-preview-block {
-  margin-top: 2.5rem;
-  position: relative;
-  background-color: var(--color-white-pure);
-  border: 1px solid rgba(99, 91, 85, 0.14);
-  border-radius: 0;
-  box-shadow: 0 8px 28px rgba(99, 91, 85, 0.05);
-  aspect-ratio: 16 / 9;
-  min-height: 320px;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  text-align: center;
-  padding: 2.5rem 2rem;
-}
-
-.video-play-btn {
-  width: 72px;
-  height: 72px;
-  border-radius: 0;
-  border: 2px solid var(--color-brown);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: var(--color-white-pure);
-  color: var(--color-brown);
-  box-shadow: 0 4px 14px rgba(99, 91, 85, 0.12);
-  margin-bottom: 1.25rem;
-  transition: all var(--transition-smooth);
-}
-
-.video-play-btn:hover {
-  background: var(--color-brown);
-  color: var(--text-light);
-  transform: scale(1.05);
-}
-
-/* Grid de Casos Clínicos */
-.cases-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 1.5rem;
-  margin-top: 2rem;
-}
-
-.case-photo {
-  aspect-ratio: 1 / 1;
-  min-height: 260px;
-  background-color: var(--color-white-ivory);
-  border: 1px solid rgba(99, 91, 85, 0.14);
-  border-radius: 0;
-  box-shadow: 0 4px 16px rgba(99, 91, 85, 0.04);
-}
-
-/* ==========================================================================
-   SOBRE STEFFANI (Marrom Elegante com Linhas Douradas Inset da Viewport)
-   ========================================================================== */
-
 #sobre {
   position: relative;
   background-color: var(--bg-dark-surface);
@@ -712,21 +558,18 @@ body.drawer-open .site-header {
   padding: 0;
 }
 
-/* Container editorial com largura máxima generosa para ocupar bem o espaço */
 .about-container {
   position: relative;
   z-index: 2;
   width: 100%;
 }
 
-/* Grade editorial: 50/50 preenchendo a área verde (imagem) e área vermelha (texto) */
 .about-grid {
   display: grid;
   grid-template-columns: 45% 55%;
   align-items: stretch;
 }
 
-/* 1. Coluna Esquerda: Cartão da Imagem amplo e com altura vertical refinada no desktop */
 .about-photo {
   position: relative;
   width: 100%;
@@ -744,21 +587,6 @@ body.drawer-open .site-header {
   object-position: center 18%;
 }
 
-.about-photo .photo-meta {
-  background-color: var(--bg-dark-main);
-  color: var(--accent-gold);
-  border: 1px solid rgba(201, 158, 103, 0.35);
-  padding: 0.65rem 1.35rem;
-  border-radius: 0;
-  font-family: var(--font-sans);
-  font-size: 0.85rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  z-index: 2;
-}
-
-/* 2. Coluna Direita: Área de Conteúdo Textual */
 .about-content {
   display: flex;
   flex-direction: column;
@@ -776,7 +604,6 @@ body.drawer-open .site-header {
   display: block;
 }
 
-/* O titulo e a frase de apresentacao ("Muito prazer, sou Steffani Torres."): branco e grande, quebra equilibrada */
 .about-title {
   font-family: var(--font-serif);
   font-size: clamp(2.5rem, 4.3vw, 4.4rem);
@@ -786,7 +613,6 @@ body.drawer-open .site-header {
   text-wrap: balance;
 }
 
-/* O nome usa a mesma fonte, estilo e peso de "Muito prazer," (sem italico) */
 .about-title em {
   font-family: inherit;
   font-style: normal;
@@ -803,7 +629,6 @@ body.drawer-open .site-header {
   margin-inline: auto;
 }
 
-/* Paragrafos curtos justificados em tela estreita abrem buracos entre palavras: no celular, alinhados a esquerda */
 @media (max-width: 640px) {
   #sobre .about-text {
     text-align: left;
@@ -826,8 +651,6 @@ body.drawer-open .site-header {
   margin-top: 0.5rem;
 }
 
-
-/* Cross-Sell Editorial */
 .cross-sell-section {
   background-color: var(--color-beige-medium);
   border-top: 1px solid rgba(99, 91, 85, 0.14);
@@ -870,7 +693,6 @@ body.drawer-open .site-header {
   box-shadow: 0 12px 28px rgba(99, 91, 85, 0.08);
 }
 
-/* CTA Final com Fundo Floral Editorial */
 .final-cta-section {
   --eyebrow-color: var(--accent-gold);
   position: relative;
@@ -943,7 +765,6 @@ body.drawer-open .site-header {
   flex-wrap: wrap;
 }
 
-/* Padronização rigorosa do tamanho dos botões da seção final */
 .final-cta-actions .btn {
   width: 100%;
   max-width: 360px;
@@ -957,7 +778,6 @@ body.drawer-open .site-header {
   box-sizing: border-box;
 }
 
-/* Rodapé */
 .site-footer {
   background-color: var(--bg-dark-surface);
   color: rgba(247, 245, 242, 0.75);
@@ -1021,34 +841,7 @@ body.drawer-open .site-header {
   flex-wrap: wrap;
 }
 
-.footer-webmays-link {
-  color: rgba(201, 158, 103, 0.45);
-  font-family: var(--font-sans);
-  font-size: 0.82rem;
-  letter-spacing: 0.04em;
-  text-decoration: none;
-  transition: color 0.25s ease, opacity 0.25s ease;
-}
-
-.footer-webmays-link:hover {
-  color: rgba(201, 158, 103, 0.85);
-  text-decoration: underline;
-}
-
-/* ==========================================================================
-   ROTA RESPONSIVA MOBILE ROBUSTA
-   ========================================================================== */
-
 @media (max-width: 1080px), (min-width: 700px) and (max-aspect-ratio: 13 / 12) {
-
-  .journey-timeline {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 2rem;
-  }
-
-  .cases-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
   .about-grid {
     grid-template-columns: 1fr;
   }
@@ -1121,7 +914,6 @@ body.drawer-open .site-header {
   }
 }
 
-/* Tablets: CTA "Agendar" do cabecalho com area de toque maior */
 @media (min-width: 600px) and (max-width: 1080px) {
   .nav-container {
     min-height: 92px;
@@ -1151,7 +943,6 @@ body.drawer-open .site-header {
     min-width: 58px;
     min-height: 58px;
   }
-  /* Icone maior; --burger-shift acompanha a distancia entre as linhas para o "X" continuar centralizado */
   .hamburger-box {
     --burger-shift: 8px;
     width: 32px;
@@ -1163,30 +954,6 @@ body.drawer-open .site-header {
 }
 
 @media (max-width: 768px) {
-
-
-
-
-
-  .journey-timeline {
-    grid-template-columns: 1fr;
-    gap: 1.75rem;
-  }
-
-  .video-preview-block {
-    aspect-ratio: auto;
-    min-height: 240px;
-    padding: 2rem 1.25rem;
-  }
-
-  .cases-grid {
-    grid-template-columns: 1fr;
-    gap: 1.25rem;
-  }
-
-  .case-photo {
-    min-height: 220px;
-  }
 
   .about-photo {
     aspect-ratio: 4 / 5;
@@ -1228,16 +995,11 @@ body.drawer-open .site-header {
   }
 }
 
-/* Telas muito pequenas (< 380px) */
 @media (max-width: 380px) {
   .hero-title {
     font-size: 2.15rem;
   }
 }
-
-/* ==========================================================================
-   BOTÃO FLUTUANTE VOLTAR AO TOPO (Inferior Direito)
-   ========================================================================== */
 
 .back-to-top {
   position: fixed;
@@ -1298,8 +1060,6 @@ body.drawer-open .site-header {
   }
 }
 
-
-/* 6. Foco Acessível Limpo para Navegação por Teclado */
 a:focus-visible,
 button:focus-visible,
 input:focus-visible,
@@ -1309,9 +1069,6 @@ textarea:focus-visible {
   outline-offset: 3px;
 }
 
-/* ==========================================================================
-   7. SCROLL REVEAL EDITORIAL (ver hooks/useScrollReveal.js)
-   ========================================================================== */
 .procedures-head,
 .results-head,
 .courses-header-centered,
@@ -1337,7 +1094,6 @@ textarea:focus-visible {
   transform: translateY(0);
 }
 
-/* Hero: entrada ao carregar a pagina (acima da dobra, nao depende de rolagem) */
 .hero__portrait-frame {
   animation: hero-fade 1.4s cubic-bezier(0.22, 1, 0.36, 1) both;
 }

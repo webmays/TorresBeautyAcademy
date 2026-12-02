@@ -1,12 +1,3 @@
-/* ============================================================================
-   WEBMAYS COPYRIGHT - Todos os direitos reservados (Torres Beauty Academy @TorresBeautyAcademy)
-   ============================================================================
-   [AI-STYLESHEET]: src/styles/hero.css
-   [AI-PURPOSE]: Hero. O fundo vai do tom escuro (texto) a cor das bordas da foto, e mascaras dissolvem o retrato nele.
-   [AI-STYLE-RULE]: --hero-photo-edge foi medido nas bordas de Utilizar-Hero.jpeg. Trocar a foto exige medir de novo.
-   [AI-DO-NOT-BREAK]: Proporcao 2:3 sempre preservada; a largura deriva da altura (ou o inverso), nunca as duas fixas.
-   ============================================================================ */
-
 :root {
   --hero-photo-edge: #86644D;
 }
@@ -33,7 +24,6 @@
   justify-content: flex-end;
 }
 
-/* A moldura acompanha a altura da secao e dissolve nas bordas; a foto dentro dela so espelha os pixels. */
 .hero__portrait-frame {
   flex-shrink: 0;
   height: 100%;
@@ -45,7 +35,6 @@
   mask-composite: intersect;
 }
 
-/* [AI-STYLE-RULE]: Espelhada (scaleX) para que o corpo fique de costas para a borda da pagina no desktop. */
 .hero__portrait {
   display: block;
   width: 100%;
@@ -62,7 +51,6 @@
 
 .hero__eyebrow {
   margin-bottom: clamp(1.25rem, 2vh, 1.75rem);
-  /* Mesma fonte do subtitulo (Cormorant Garamond italico), sem caixa alta, sobrescrevendo o .meta-label */
   font-family: var(--font-serif);
   font-size: clamp(1.2rem, 0.9rem + 0.7vw, 1.5rem);
   font-style: italic;
@@ -72,13 +60,9 @@
 }
 
 .hero {
-  /* Deslocamento do bloco do titulo; subtitulo e botoes acompanham para ficar alinhados a "TORRES". */
   --hero-title-shift: 0px;
 }
 
-/* [AI-STYLE-RULE]: "TORRES" domina; "Beauty Academy" usa a MESMA familia (serifada do h1), sem italico,
-   a 40% do tamanho, logo abaixo e centralizado sob a palavra (todas as larguras). So variam tamanho, peso e letter-spacing.
-   "TORRES" mede ~4,55em de largura nesta fonte: com 10vw ocupa ~45% da tela e nao invade o retrato. */
 .hero__title {
   display: flex;
   flex-direction: column;
@@ -111,8 +95,6 @@
 .hero__subtitle {
   margin-left: var(--hero-title-shift);
   max-width: 32rem;
-  /* Mesma familia do titulo (Cormorant Garamond), italico leve: harmoniza com "TORRES" sem pesar.
-     A Cormorant tem x-height pequena, por isso o tamanho e maior que o de uma sans. */
   font-family: var(--font-serif);
   font-size: clamp(1.4rem, 1rem + 0.9vw, 1.75rem);
   font-style: italic;
@@ -131,7 +113,6 @@
   gap: 1rem 2rem;
 }
 
-/* Botoes maiores na hero, acompanhando a escala do titulo */
 .hero__actions .btn {
   min-height: clamp(52px, 2.6rem + 1vw, 64px);
   padding: 1rem clamp(1.75rem, 1rem + 1.4vw, 2.75rem);
@@ -159,10 +140,6 @@
   border-color: var(--accent-gold);
 }
 
-/* [AI-STYLE-RULE]: Desktop (paisagem acima de 900px): o conteudo ocupa uma coluna que vai da margem do logo
-   (--site-gutter) ate ~57% da tela (a foto comeca em ~58-65%, com borda dissolvida), tudo centralizado nela.
-   "TORRES" (~3,95em de largura em peso 600) a 12vw ocupa ~47vw dos ~52vw uteis da coluna.
-   Inverso exato do media query de celular/tablet abaixo. */
 @media (min-width: 901px) and (min-aspect-ratio: 1001 / 1000) {
   .hero__content {
     display: flex;
@@ -173,7 +150,6 @@
     text-align: center;
   }
 
-  /* Tudo centralizado no eixo do titulo "TORRES" (o titulo e centrado na coluna, entao o eixo e o mesmo) */
   .hero__eyebrow {
     margin-bottom: clamp(1.5rem, 3vh, 2.5rem);
     font-size: clamp(1.4rem, 0.7rem + 1.3vw, 2.2rem);
@@ -216,7 +192,6 @@
   }
 }
 
-/* Celulares e tablets em retrato: foto em cima, dissolvendo no fundo, e texto abaixo */
 @media (max-width: 900px), (max-aspect-ratio: 1 / 1) {
   .hero {
     display: block;
@@ -231,7 +206,6 @@
     background: linear-gradient(180deg, var(--hero-photo-edge) 0%, var(--hero-photo-edge) 45%, var(--bg-dark-main) 100%);
   }
 
-  /* [AI-STYLE-RULE]: No mobile a foto fica sem espelhar e aparece inteira, sem o corte do modo desktop. */
   .hero__portrait-frame {
     width: 100%;
     max-width: 480px;
@@ -247,8 +221,6 @@
     transform: none;
   }
 
-  /* [AI-STYLE-RULE]: Celular empilha sem sobreposicao: a foto termina e so entao comeca o texto
-     (nada de margem negativa puxando o titulo para cima da imagem). */
   .hero__content {
     position: relative;
     z-index: 1;
@@ -256,19 +228,15 @@
     padding: 1.5rem clamp(1.25rem, 4vw, 3rem) 3.5rem;
   }
 
-  /* 18vw (~82% da tela) mantem "TORRES" dominante e em uma linha ate 320px */
   .hero__title {
     margin-left: 0;
     font-size: clamp(3rem, 18vw, 7rem);
   }
 
-  /* Mobile: "Beauty Academy" alinhado a esquerda, na mesma margem de "TORRES" */
   .hero__title-sub {
     align-self: flex-start;
   }
 
-  /* A letra grande "T" tem um espacamento lateral proporcional ao tamanho, que a empurra para a direita:
-     compensa para a borda esquerda ficar na mesma linha dos textos menores. */
   .hero__title-main {
     margin-left: -0.12em;
   }
@@ -279,8 +247,6 @@
   }
 }
 
-/* [AI-STYLE-RULE]: Tablets em retrato (iPad): retrato em tela cheia, sem mascaras laterais.
-   O texto sobe por cima da parte escura da foto (blazer) e so um veu inferior garante a leitura. */
 @media (min-width: 600px) and (max-aspect-ratio: 1 / 1) {
   .hero {
     display: flex;

@@ -1,7 +1,3 @@
-// [WEBMAYS COPYRIGHT - Todos os direitos reservados (Torres Beauty Academy @TorresBeautyAcademy)]
-// [AI-FILE-PURPOSE]: Secao de Procedimentos: filtros por categoria e trilho horizontal arrastavel com os 13 cards do catalogo TBA.
-// [AI-DO-NOT-BREAK]: O ID "procedimentos" e alvo da navegacao. Toque e teclado usam o scroll nativo; o arraste por pointer vale so para mouse.
-
 import { useEffect, useMemo, useRef, useState } from "react";
 import { PROCEDURES, PROCEDURE_GROUPS, getProcedureWhatsappUrl } from "../../data/proceduresData";
 import { PROCEDURES_HEADER_CONTENT } from "../../data/siteContent";
@@ -9,10 +5,6 @@ import { EditorialTitle } from "../ui/EditorialTitle";
 
 const DRAG_THRESHOLD = 6;
 
-/**
- * [AI-COMPONENT]: ProceduresSection
- * @example <ProceduresSection />
- */
 export function ProceduresSection() {
   const [activeGroup, setActiveGroup] = useState("todos");
   const [canScroll, setCanScroll] = useState(false);
@@ -24,7 +16,6 @@ export function ProceduresSection() {
     [activeGroup]
   );
 
-  // O aviso de arraste so aparece quando ha conteudo fora da tela
   useEffect(() => {
     const track = trackRef.current;
     if (!track) return undefined;
@@ -57,7 +48,6 @@ export function ProceduresSection() {
     trackRef.current?.classList.remove("is-dragging");
   };
 
-  // Evita abrir o WhatsApp ao soltar o mouse depois de arrastar
   const handleClickCapture = (e) => {
     if (drag.current.moved) {
       e.preventDefault();

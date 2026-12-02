@@ -1,15 +1,3 @@
-/* ============================================================================
-   WEBMAYS COPYRIGHT - Todos os direitos reservados (Torres Beauty Academy @TorresBeautyAcademy)
-   ============================================================================
-   [AI-STYLESHEET]: src/styles/coursePremiere.css
-   [AI-PURPOSE]: Mini-seção de Destaque e Estreia da Formação "Destrava Brow" (Fadas In Action).
-   [AI-DESIGN-SPEC]:
-   - Mulher 100% centralizada na esfera radiante com gradiente radial (desktop e mobile).
-   - Menção oficial a "Fadas In Action" e "Destrava Brow".
-   - Botão único de conversão ("Entrar na lista de espera ›").
-   - No mobile: foto no topo centralizada com fade gradient na base da imagem e textos/botão abaixo.
-   ============================================================================ */
-
 .course-premiere-container {
   max-width: min(1320px, 92vw);
   margin: 0 auto clamp(2.5rem, 4vw, 4.2rem);
@@ -26,14 +14,10 @@
   display: flex;
   align-items: center;
   min-height: clamp(480px, 46vw, 540px);
-  /* --premiere-photo: largura da foto (direita). O padding direito reserva esse espaco para o texto nunca invadir. */
   --premiere-photo: 40%;
   padding: clamp(2.5rem, 4.5vw, 4.2rem) calc(var(--premiere-photo) + clamp(1.5rem, 3vw, 3rem)) clamp(2.5rem, 4.5vw, 4.2rem) clamp(2rem, 4.5vw, 4.5rem);
 }
 
-/* ==========================================================================
-   1. ARCOS E AMBIÊNCIA DECORATIVA
-   ========================================================================== */
 .upcoming-arc-bottom-left {
   position: absolute;
   bottom: -200px;
@@ -56,9 +40,6 @@
   z-index: 1;
 }
 
-/* ==========================================================================
-   2. FOTO: PREENCHE OS 40% DA DIREITA DO CARD, DE PONTA A PONTA
-   ========================================================================== */
 .upcoming-visual-stage {
   position: absolute;
   top: 0;
@@ -79,15 +60,10 @@
   pointer-events: none;
 }
 
-/* Fade inferior para o mobile (oculto no desktop) */
 .upcoming-mobile-bottom-fade {
   display: none;
 }
 
-/* ==========================================================================
-   3. CONTEÚDO EDITORIAL
-
-   ========================================================================== */
 .upcoming-card-body {
   position: relative;
   z-index: 3;
@@ -95,7 +71,6 @@
   width: 100%;
 }
 
-/* Eyebrow: NOVA FORMAÇÃO • FADAS IN ACTION */
 .upcoming-eyebrow-wrap {
   display: flex;
   align-items: center;
@@ -112,7 +87,6 @@
   white-space: nowrap;
 }
 
-/* Título Gigante: EM BREVE */
 .upcoming-title {
   font-family: var(--font-serif);
   font-size: clamp(2.8rem, 7vw, 5.6rem);
@@ -125,7 +99,6 @@
   text-shadow: 0 4px 24px rgba(0, 0, 0, 0.35);
 }
 
-/* Kicker do Curso: DESTRAVA BROW */
 .upcoming-course-tag-wrap {
   display: inline-flex;
   align-items: center;
@@ -143,7 +116,6 @@
   padding-bottom: 4px;
 }
 
-/* Parágrafo de Apresentação */
 .upcoming-subtitle {
   font-family: var(--font-serif);
   font-size: clamp(1.08rem, 2.2vw, 1.45rem);
@@ -154,7 +126,6 @@
   margin: 0 0 clamp(1.2rem, 1.8vw, 1.6rem) 0;
 }
 
-/* Frase de Aviso Oficial (Sem traço) */
 .upcoming-disclaimer-text {
   font-family: var(--font-sans);
   font-size: clamp(0.72rem, 0.85vw, 0.82rem);
@@ -166,10 +137,6 @@
   line-height: 1.45;
 }
 
-
-/* ==========================================================================
-   4. BOTÃO ÚNICO DE AÇÃO ("ENTRAR NA LISTA DE ESPERA")
-   ========================================================================== */
 .upcoming-actions-row {
   display: flex;
   align-items: center;
@@ -210,10 +177,6 @@
   transform: translateY(-1px) translateX(4px);
 }
 
-/* ==========================================================================
-   5. RESPONSIVIDADE PRECISA (MOBILE & TABLET — SEÇÃO DE PONTA A PONTA)
-   ========================================================================== */
-/* Tablets (iPad): mantem o card dividido, com mais espaco para a foto e textos um pouco menores */
 @media (min-width: 600px) and (max-width: 992px) {
   .upcoming-course-card {
     --premiere-photo: 46%;
@@ -243,9 +206,7 @@
   }
 }
 
-/* Celulares: foto no topo, em largura total, com fade curto; textos com respiro maior */
 @media (max-width: 599px) {
-  /* No Mobile: Transforma de Card Flutuante em Seção Full-Bleed (100% de ponta a ponta) */
   .course-premiere-container {
     max-width: 100%;
     width: 100%;
@@ -255,9 +216,9 @@
 
   .upcoming-course-card {
     width: 100%;
-    border-radius: 0; /* Sem cantos arredondados laterais */
-    border-left: none; /* Sem barras laterais */
-    border-right: none; /* Sem barras laterais */
+    border-radius: 0;
+    border-left: none;
+    border-right: none;
     border-top: 1px solid rgba(201, 158, 103, 0.18);
     border-bottom: 1px solid rgba(201, 158, 103, 0.18);
     box-shadow: none;
@@ -267,7 +228,6 @@
     padding: 0;
   }
 
-  /* Foto no Topo Centralizada com Fade Inferior */
   .upcoming-visual-stage {
     order: 1;
     position: relative;
@@ -279,7 +239,6 @@
     overflow: hidden;
   }
 
-  /* Fade in gradiente na parte debaixo da imagem no mobile */
   .upcoming-mobile-bottom-fade {
     display: block;
     position: absolute;
@@ -292,7 +251,6 @@
     z-index: 3;
   }
 
-  /* Conteúdo textual estruturado com padding lateral generoso */
   .upcoming-card-body {
     order: 2;
     width: 100%;
@@ -350,5 +308,4 @@
     font-size: clamp(0.95rem, 3.6vw, 1.05rem);
   }
 }
-
 

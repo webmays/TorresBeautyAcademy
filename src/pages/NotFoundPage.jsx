@@ -1,18 +1,8 @@
-// [WEBMAYS COPYRIGHT - Todos os direitos reservados (Torres Beauty Academy @TorresBeautyAcademy)]
-// [AI-FILE-PURPOSE]: Página de Erro 404 para rotas inexistentes com layout editorial e botão de retorno à Home.
-// [AI-DO-NOT-BREAK]: Rota curinga `path="*"` no React Router.
-
 import { Link } from "react-router";
 import { NOT_FOUND_CONTENT } from "../data/siteContent";
 
-/**
- * [AI-COMPONENT]: NotFoundPage
- * @description Exibe mensagem amigável e botão acessível de volta para o início quando uma URL não existe.
- * @example <NotFoundPage />
- */
 export function NotFoundPage() {
   return (
-    // [AI-STYLE-RULE]: Fundo Off-white #F6F3EE, texto preto e botão preto #111111 com área de toque acessível
     <main className="pt-36 pb-24 min-h-screen bg-off-white flex items-center justify-center text-center">
       <div className="container max-w-lg">
         <span className="meta-label">{NOT_FOUND_CONTENT.badge}</span>

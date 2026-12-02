@@ -1,19 +1,9 @@
-// [WEBMAYS COPYRIGHT - Todos os direitos reservados (Torres Beauty Academy @TorresBeautyAcademy)]
-// [AI-FILE-PURPOSE]: Seção de Cross-Sell Editorial ("Continue Explorando") para retenção e direcionamento de cuidados complementares.
-// [AI-DO-NOT-BREAK]: Cada card utiliza o `link-editorial` com transição de sublinhado e altura mínima de toque de 44px.
-
 import { CROSS_SELL_CONTENT } from "../../data/siteContent";
 import { SectionLink } from "../ui/SectionLink";
 import { EditorialTitle } from "../ui/EditorialTitle";
 
-/**
- * [AI-COMPONENT]: CrossSellSection
- * @description Sugestões de rotinas estéticas complementares (manutenção domiciliar, mentorias e avaliação anual).
- * @example <CrossSellSection />
- */
 export function CrossSellSection() {
   return (
-    // [AI-STYLE-RULE]: Fundo Branco Aquecido (Warm White #EEE8DF), cards com fundo Off-white e borda sutil
     <section className="cross-sell-section section-spacing-sm">
       <div className="container">
         <div className="reveal">
@@ -22,7 +12,6 @@ export function CrossSellSection() {
           <p>{CROSS_SELL_CONTENT.subtitle}</p>
         </div>
 
-        {/* [AI-EDIT-ZONE]: Cards de Cross-sell */}
         <div className="cross-sell-grid">
           {CROSS_SELL_CONTENT.cards.map((card, idx) => (
             <div key={idx} className="cross-sell-card">

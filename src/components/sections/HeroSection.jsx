@@ -1,15 +1,7 @@
-// [WEBMAYS COPYRIGHT - Todos os direitos reservados (Torres Beauty Academy @TorresBeautyAcademy)]
-// [AI-FILE-PURPOSE]: Hero: titulo TORRES BEAUTY ACADEMY, subtitulo, CTA dourado e retrato fundido ao fundo por mascaras (ver styles/hero.css).
-// [AI-DO-NOT-BREAK]: O retrato nunca e esticado: width/height preservam a proporcao 2:3 e nao ha object-fit: fill.
-
 import { HERO_CONTENT, CONTACT_INFO, BRAND } from "../../data/siteContent";
 import { SectionLink } from "../ui/SectionLink";
 import { WhatsAppIcon } from "../ui/Icons";
 
-/**
- * [AI-COMPONENT]: HeroSection
- * @example <HeroSection />
- */
 export function HeroSection() {
   return (
     <section className="hero" id="hero" aria-labelledby="hero-title">

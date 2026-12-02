@@ -1,11 +1,3 @@
-/* ============================================================================
-   WEBMAYS COPYRIGHT - Todos os direitos reservados (Torres Beauty Academy @TorresBeautyAcademy)
-   ============================================================================
-   [AI-STYLESHEET]: src/styles/buttons.css
-   [AI-PURPOSE]: Fonte unica dos botoes. Todos com cantos retos, 48px+ de area de toque e dourado #C99E67.
-   [AI-DO-NOT-BREAK]: Importado por ultimo na camada components para prevalecer sobre os CSS de secao.
-   ============================================================================ */
-
 .btn {
   display: inline-flex;
   align-items: center;
@@ -26,9 +18,7 @@
   -webkit-user-select: none;
 }
 
-/* CTA principal: preenchimento dourado com texto espresso */
 .btn-primary,
-.btn-secondary,
 .btn-cta-light,
 .btn-nav-cta,
 .btn-nav-cta.btn-nav-schedule,
@@ -57,7 +47,6 @@
 }
 
 .btn-primary:hover,
-.btn-secondary:hover,
 .btn-cta-light:hover,
 .btn-nav-cta:hover,
 .btn-nav-cta.btn-nav-schedule:hover,
@@ -73,7 +62,6 @@
   transform: none;
 }
 
-/* Variante editorial sobre fundo escuro: filete dourado, preenchimento no hover */
 .btn-dark-outline {
   display: inline-flex;
   align-items: center;
@@ -99,7 +87,6 @@
   transform: none;
 }
 
-/* CTA "Agendar" do cabecalho */
 .btn-nav-cta.btn-nav-schedule {
   padding: 0 1.25rem;
   font-size: 0.9rem;
@@ -130,7 +117,6 @@
   white-space: nowrap;
 }
 
-/* Link de acao secundario com seta tipografica */
 .link-editorial {
   color: var(--accent-gold-on-light);
   border-bottom-color: currentColor;
