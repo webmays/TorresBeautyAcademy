@@ -209,7 +209,7 @@ export const LOCATION_CONTENT = {
   labels: { address: "Endereço", hours: "Horários", contact: "Contato", payment: "Pagamento" },
   directionsLabel: "Como chegar →",
   mapTitle: "Mapa com a localização da Torres Beauty Academy",
-  cityState: "",
+  cityState: "Alegre - ES",
   mapEmbedUrl: ""
 };
 
