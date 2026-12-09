@@ -14,11 +14,11 @@ export const COURSES_LIST = [
     category: "Mentoria VIP Individual • Presencial ou Online",
     title: "Consultoria de Micropigmentação",
     headline: "Aprimoramento técnico e estratégico para profissionais da área",
-    description: "Mentoria cirúrgica individualizada de 4h a 5h com Steffani Torres, voltada para profissionais da área que buscam aprimorar suas habilidades. Você envia suas dúvidas prévias para a criação de um plano sob medida, corrigindo erros práticos e alavancando seus resultados na micropigmentação.",
+    description: "Mentoria cirúrgica individualizada com Steffani Torres, voltada para profissionais da área que buscam aprimorar suas habilidades. Você envia suas dúvidas prévias para a criação de um plano sob medida, corrigindo erros práticos e alavancando seus resultados na micropigmentação.",
     image: "/images/cursos/consultoria-micropigmentacao.webp",
     imagePosition: "center 4%",
     urgencyText: "Atendimento 100% Individual • Vagas Limitadas",
-    quickFacts: ["Mentoria individual", "4h a 5h", "Presencial ou online", "Vagas limitadas"],
+    quickFacts: ["Mentoria individual", "Presencial ou online", "Vagas limitadas"],
     pillars: [
       {
         title: "Foco em Habilidades & Dificuldades",
@@ -42,18 +42,18 @@ export const COURSES_LIST = [
   },
   {
     id: "metodo-brow-boost",
-    category: "Especialização • Imersão Intensiva de 10 Horas",
+    category: "Especialização • Imersão Intensiva",
     title: "Método Brow Boost",
     headline: "A técnica mais desejada e lucrativa para sobrancelhas naturais",
-    description: "Curso intensivo em 1 dia (das 9h às 19h) para formar especialistas em Brow Lamination. Domine a técnica que realça a essência única dos fios naturais com segurança, biossegurança e resultados duradouros que encantam clientes.",
+    description: "Curso intensivo em 1 dia para formar especialistas em Brow Lamination. Domine a técnica que realça a essência única dos fios naturais com segurança, biossegurança e resultados duradouros que encantam clientes.",
     image: "/images/cursos/curso-browboost-v2.webp",
     imageRatio: "1400 / 2096",
     urgencyText: "Turmas Reduzidas • Vagas Limitadas",
-    quickFacts: ["Imersão de 10 horas", "1 dia • 9h às 19h", "Turmas reduzidas", "Vagas limitadas"],
+    quickFacts: ["Imersão intensiva", "1 dia", "Turmas reduzidas", "Vagas limitadas"],
     pillars: [
       {
-        title: "Imersão de 10 Horas em 1 Dia",
-        desc: "Carga horária intensiva unindo fundamentos teóricos aprofundados e prática completa."
+        title: "Imersão Intensiva em 1 Dia",
+        desc: "Formato intensivo unindo fundamentos teóricos aprofundados e prática completa."
       },
       {
         title: "Material 100% Incluso & Kit MBB",
