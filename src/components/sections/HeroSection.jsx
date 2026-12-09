@@ -1,6 +1,7 @@
 import { HERO_CONTENT, CONTACT_INFO, BRAND } from "../../data/siteContent";
 import { SectionLink } from "../ui/SectionLink";
 import { WhatsAppIcon } from "../ui/Icons";
+import { SplitWords, staggerDelay } from "../ui/SplitWords";
 
 export function HeroSection() {
   return (
@@ -24,8 +25,21 @@ export function HeroSection() {
       <div className="hero__content">
         <span className="meta-label hero__eyebrow">{HERO_CONTENT.eyebrow}</span>
         <h1 id="hero-title" className="hero__title">
-          <span className="hero__title-main">{HERO_CONTENT.titleMain}</span>{" "}
-          <span className="hero__title-sub">{HERO_CONTENT.titleSub}</span>
+          <span className="hero__title-main">
+            <span className="sr-only">{HERO_CONTENT.titleMain}</span>
+            <span aria-hidden="true">
+              {Array.from(HERO_CONTENT.titleMain).map((letter, idx) => (
+                <span className="split-mask" key={idx}>
+                  <span className="split-item" style={{ "--split-delay": `${staggerDelay(idx, 400, 140)}ms` }}>
+                    {letter}
+                  </span>
+                </span>
+              ))}
+            </span>
+          </span>{" "}
+          <span className="hero__title-sub">
+            <SplitWords text={HERO_CONTENT.titleSub} start={850} step={100} />
+          </span>
         </h1>
         <p className="hero__subtitle">{HERO_CONTENT.subtitle}</p>
 

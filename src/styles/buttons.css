@@ -136,3 +136,27 @@
 .btn-dark-outline:active {
   transform: scale(0.97);
 }
+
+/* Link de texto "Ler mais" (descrições recolhíveis dos cursos) */
+.btn-text-more {
+  display: none;
+  margin: 0 0 1.25rem;
+  padding: 0.35rem 0;
+  background: none;
+  border: 0;
+  border-bottom: 1px solid currentColor;
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+}
+
+.course-band-item.is-light-theme .btn-text-more { color: var(--accent-gold-on-light); }
+.course-band-item.is-dark-theme .btn-text-more { color: var(--accent-gold); }
+
+@media (max-width: 767px) {
+  .btn-text-more {
+    display: inline-block;
+  }
+}

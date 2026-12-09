@@ -141,6 +141,7 @@ export function CasesSection() {
   const [hasSwiped, setHasSwiped] = useState(false);
   const [reelEdges, setReelEdges] = useState({ start: true, end: false });
   const total = CASES_CONTENT.cards.length;
+  const hasVideos = CASES_CONTENT.videos.some((item) => item.src);
   const ctaUrl = `${CONTACT_INFO.whatsappRaw}?text=${encodeURIComponent(CASES_CONTENT.cta.prefilledMessage)}`;
 
   const closeLightbox = useCallback(() => setOpenItem(null), []);
@@ -248,6 +249,7 @@ export function CasesSection() {
         </div>
       </div>
 
+      {hasVideos && (
       <div className="results-reels-wrap reveal">
         <div
           ref={reelsRef}
@@ -292,6 +294,7 @@ export function CasesSection() {
           </button>
         </div>
       </div>
+      )}
 
       <div
         ref={galleryRef}
@@ -309,7 +312,7 @@ export function CasesSection() {
             {item.image ? (
               <img
                 src={item.image}
-                alt={`${CASES_CONTENT.photoAlt} ${idx + 1}`}
+                alt={item.alt || `${CASES_CONTENT.photoAlt} ${idx + 1}`}
                 width={item.width}
                 height={item.height}
                 loading="lazy"

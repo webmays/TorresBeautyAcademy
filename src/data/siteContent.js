@@ -119,9 +119,15 @@ export const CASES_CONTENT = {
     { id: "video-5" }
   ],
   cards: [
-    { id: "foto-1", image: "", width: 900, height: 900 },
-    { id: "foto-2", image: "", width: 900, height: 900 },
-    { id: "foto-3", image: "", width: 900, height: 900 }
+    { id: "foto-1", image: "/images/resultados/resultado-01.webp", width: 1000, height: 1000, alt: "Antes e depois de design de sobrancelhas masculino" },
+    { id: "foto-2", image: "/images/resultados/resultado-02.webp", width: 1000, height: 1000, alt: "Antes e depois de sobrancelhas com micropigmentação" },
+    { id: "foto-3", image: "/images/resultados/resultado-03.webp", width: 1000, height: 1000, alt: "Antes e depois de design natural de sobrancelhas" },
+    { id: "foto-4", image: "/images/resultados/resultado-04.webp", width: 1000, height: 1000, alt: "Antes e depois de sobrancelhas mais definidas" },
+    { id: "foto-5", image: "/images/resultados/resultado-05.webp", width: 1000, height: 1000, alt: "Antes e depois de lash lifting" },
+    { id: "foto-6", image: "/images/resultados/resultado-06.webp", width: 1000, height: 1000, alt: "Sobrancelha em três etapas: antes, pós-imediato e cicatrizada" },
+    { id: "foto-7", image: "/images/resultados/resultado-07.webp", width: 1000, height: 1000, alt: "Antes e depois de sobrancelhas e olhar de cílios volumosos" },
+    { id: "foto-8", image: "/images/resultados/resultado-08.webp", width: 1000, height: 1000, alt: "Antes e depois de sobrancelhas masculinas" },
+    { id: "foto-9", image: "/images/resultados/resultado-09.webp", width: 1000, height: 1000, alt: "Antes e depois de sobrancelhas com acabamento natural" }
   ],
   photoAlt: "Foto de resultado real",
   videoAlt: "Vídeo de resultado real",
@@ -191,7 +197,24 @@ export const IMAGES_CONTENT = {
   metaLabel: "AVALIAÇÕES",
   title: "Quem viveu a experiência *recomenda*",
   subtitle: "Veja o carinho e os recados das clientes que já passaram pela Torres Beauty Academy e confiaram no nosso cuidado.",
-  images: []
+  placeholderLabel: "Em breve",
+  swipeHint: "Deslize para ver mais",
+  instagramLabel: "Mais avaliações no Instagram",
+  cta: {
+    label: "Quero viver essa experiência",
+    prefilledMessage: "Olá, Steffani! Vi as avaliações no site e quero viver essa experiência. Pode me ajudar?"
+  },
+  images: [
+    { src: "/images/avaliacoes/foto-01.webp", alt: "Steffani Torres no ensaio, de blazer escuro e braços cruzados", text: "Esteffani faz uma parceria e vem atender em castelo 😍 Tô sentindo falta do teu trabalho aqui", author: "Cliente · WhatsApp", width: 864, height: 1080 },
+    { src: "/images/avaliacoes/foto-02.webp", alt: "Steffani Torres em retrato, cabelo solto e olhar para a câmera", text: "Que lindo Stefani, vc é merecedora de tudo aquilo que Deus te deu! Deus te deu o dom de transformar sobrancelhas, e isso se resume em perfeição. Tô amando minhas sobrancelhas ❤️", author: "Cliente · Instagram", width: 864, height: 1080 },
+    { src: "/images/avaliacoes/foto-03.webp", alt: "Steffani Torres em pé, de blazer, com a mão no queixo", text: "Limpei meu nome essa semana, lembrei do seu relato! Fiquei tão feliz por vc, e sonhando com o dia que eu tbm conseguiria!", author: "Seguidora · WhatsApp", width: 864, height: 1080 },
+    { src: "/images/avaliacoes/foto-04.webp", alt: "Steffani Torres segurando o espelho de bolso da marca", text: "Estou apaixonada na minha sobrancelha, seu trabalho é IMPECÁVEL 🥹❤️", author: "Cliente · WhatsApp", width: 864, height: 1080 },
+    { src: "/images/avaliacoes/foto-05.webp", alt: "Steffani Torres de luvas pretas, em retrato de estúdio", text: "Muito obrigada por todo o carinho, paciência e dedicação com que nos ensinou durante o curso. Foi uma experiência incrível e enriquecedora!", author: "Aluna do curso", width: 864, height: 1080 },
+    { src: "/images/avaliacoes/foto-06.webp", alt: "Steffani Torres em retrato elegante de blazer", text: "Uma das minhas metas era fazer sobrancelha e lábios com você. Feliz demais que consegui ❤️🙌", author: "Cliente · WhatsApp", width: 864, height: 1080 },
+    { src: "/images/avaliacoes/foto-07.webp", alt: "Steffani Torres de camisa branca, em retrato claro", text: "Quero te agradecer de coração por todo o conhecimento compartilhado, pela paciência, dedicação e incentivo ao longo do curso. Gratidão por tudo! 💛", author: "Aluna do curso", width: 864, height: 1080 },
+    { src: "/images/avaliacoes/foto-08.webp", alt: "Steffani Torres em retrato preto e branco", text: "Sempre admirei sua determinação, é muito gratificante ver sua evolução. Você é inspiração para muitas pessoas, talvez nem saiba.", author: "Seguidora · Instagram", width: 864, height: 1080 },
+    { src: "/images/avaliacoes/foto-09.webp", alt: "Steffani Torres sentada na cadeira transparente", text: "Eu tô tão feliz que tá clareando 😍 Parece bobeira, mas isso me incomodava demais, e agora ver que tá mudando…", author: "Cliente · Direct", width: 864, height: 1080 }
+  ]
 };
 
 export const LOCATION_CONTENT = {

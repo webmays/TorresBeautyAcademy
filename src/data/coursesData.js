@@ -18,6 +18,7 @@ export const COURSES_LIST = [
     image: "/images/cursos/consultoria-micropigmentacao.webp",
     imagePosition: "center 4%",
     urgencyText: "Atendimento 100% Individual • Vagas Limitadas",
+    quickFacts: ["Mentoria individual", "4h a 5h", "Presencial ou online", "Vagas limitadas"],
     pillars: [
       {
         title: "Foco em Habilidades & Dificuldades",
@@ -48,6 +49,7 @@ export const COURSES_LIST = [
     image: "/images/cursos/curso-browboost-v2.webp",
     imageRatio: "1400 / 2096",
     urgencyText: "Turmas Reduzidas • Vagas Limitadas",
+    quickFacts: ["Imersão de 10 horas", "1 dia • 9h às 19h", "Turmas reduzidas", "Vagas limitadas"],
     pillars: [
       {
         title: "Imersão de 10 Horas em 1 Dia",
@@ -90,6 +92,7 @@ export const COURSES_LIST = [
     ],
     image: "/images/cursos/curso-lashlifting.webp",
     urgencyText: "Turmas Exclusivas • Vagas Limitadas",
+    quickFacts: ["Teoria, prática e acompanhamento", "Turmas exclusivas", "Vagas limitadas"],
     pillars: [
       {
         title: "Biomecânica dos cílios",

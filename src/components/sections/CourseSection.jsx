@@ -1,7 +1,31 @@
+import { useState } from "react";
 import { COURSES_HEADER_DATA, COURSES_LIST, getCourseWhatsappUrl } from "../../data/coursesData";
 import { WhatsAppIcon } from "../ui/Icons";
 import { CoursePremiere } from "./CoursePremiere";
 import { EditorialTitle } from "../ui/EditorialTitle";
+
+function CourseDescription({ description, id }) {
+  const [open, setOpen] = useState(false);
+  const paragraphs = Array.isArray(description) ? description : [description];
+  return (
+    <div className="course-band-desc-wrap">
+      <div id={`desc-${id}`} className={`course-band-desc-box ${open ? "is-open" : ""}`}>
+        {paragraphs.map((par, pIdx) => (
+          <p key={pIdx} className="course-band-desc">{par}</p>
+        ))}
+      </div>
+      <button
+        type="button"
+        className="btn-text-more"
+        aria-expanded={open}
+        aria-controls={`desc-${id}`}
+        onClick={() => setOpen((v) => !v)}
+      >
+        {open ? "Ler menos" : "Ler mais"}
+      </button>
+    </div>
+  );
+}
 
 export function CourseSection() {
   const generalWhatsappUrl = getCourseWhatsappUrl("Olá Steffani! Tenho interesse em saber mais sobre os cursos oferecidos por você. Gostaria de receber mais informações.");
@@ -83,9 +107,15 @@ export function CourseSection() {
                     )}
                   </div>
 
-                  {(Array.isArray(course.description) ? course.description : [course.description]).map((par, pIdx) => (
-                    <p key={pIdx} className="course-band-desc">{par}</p>
-                  ))}
+                  {course.quickFacts && (
+                    <ul className="course-quick-facts" aria-label="Resumo da formação">
+                      {course.quickFacts.map((fact) => (
+                        <li key={fact} className="course-quick-fact">{fact}</li>
+                      ))}
+                    </ul>
+                  )}
+
+                  <CourseDescription description={course.description} id={course.id} />
 
                   <div className="course-value-pillars">
                     <div className="course-pillars-heading-wrap">
