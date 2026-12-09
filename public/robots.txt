@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://torresbeautyacademy.com.br/sitemap.xml

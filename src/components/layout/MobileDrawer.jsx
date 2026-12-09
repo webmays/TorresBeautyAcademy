@@ -111,14 +111,16 @@ export function MobileDrawer({ isOpen, onClose }) {
         ref={drawerRef}
         className={`mobile-drawer ${isOpen ? "is-active" : ""}`}
         id="mobileDrawer"
+        role="dialog"
+        aria-modal="true"
         aria-labelledby="mobileDrawerTitle"
         aria-hidden={!isOpen}
         data-lenis-prevent
       >
         <div className="mobile-drawer-header">
-          <h2 className="mobile-drawer-title" id="mobileDrawerTitle">
+          <p className="mobile-drawer-title" id="mobileDrawerTitle">
             Menu
-          </h2>
+          </p>
           <button
             ref={closeBtnRef}
             type="button"

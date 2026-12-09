@@ -32,18 +32,20 @@ export function CloseIcon({ className = "w-4 h-4", ...props }) {
   );
 }
 
-export function CheckIcon({ className = "w-4 h-4", ...props }) {
-  return (
-    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className={className} {...props}>
-      <polyline points="20 6 9 17 4 12" />
-    </svg>
-  );
-}
-
 export function ChevronRight({ className = "w-4 h-4", ...props }) {
   return (
     <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className={className} {...props}>
       <polyline points="9 18 15 12 9 6" />
+    </svg>
+  );
+}
+
+export function InstagramIcon({ className = "w-[20px] h-[20px]", ...props }) {
+  return (
+    <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" {...props}>
+      <rect x="3" y="3" width="18" height="18" rx="5" />
+      <circle cx="12" cy="12" r="4.2" />
+      <circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none" />
     </svg>
   );
 }

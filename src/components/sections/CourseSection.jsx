@@ -1,7 +1,31 @@
+import { useState } from "react";
 import { COURSES_HEADER_DATA, COURSES_LIST, getCourseWhatsappUrl } from "../../data/coursesData";
-import { CheckIcon, WhatsAppIcon } from "../ui/Icons";
+import { WhatsAppIcon } from "../ui/Icons";
 import { CoursePremiere } from "./CoursePremiere";
 import { EditorialTitle } from "../ui/EditorialTitle";
+
+function CourseDescription({ description, id }) {
+  const [open, setOpen] = useState(false);
+  const paragraphs = Array.isArray(description) ? description : [description];
+  return (
+    <div className="course-band-desc-wrap">
+      <div id={`desc-${id}`} className={`course-band-desc-box ${open ? "is-open" : ""}`}>
+        {paragraphs.map((par, pIdx) => (
+          <p key={pIdx} className="course-band-desc">{par}</p>
+        ))}
+      </div>
+      <button
+        type="button"
+        className="btn-text-more"
+        aria-expanded={open}
+        aria-controls={`desc-${id}`}
+        onClick={() => setOpen((v) => !v)}
+      >
+        {open ? "Ler menos" : "Ler mais"}
+      </button>
+    </div>
+  );
+}
 
 export function CourseSection() {
   const generalWhatsappUrl = getCourseWhatsappUrl("Olá Steffani! Tenho interesse em saber mais sobre os cursos oferecidos por você. Gostaria de receber mais informações.");
@@ -73,28 +97,35 @@ export function CourseSection() {
 
                 <div className="course-band-body">
                   <div className="course-band-header">
+                    <div className="course-band-kicker">
+                      <span className="course-band-index" aria-hidden="true">{String(idx + 1).padStart(2, "0")}</span>
+                      <span className="course-band-category">{course.category}</span>
+                    </div>
                     <h3 className="course-band-title">{course.title}</h3>
                     {course.headline && (
                       <p className="course-band-headline">{course.headline}</p>
                     )}
                   </div>
 
-                  {(Array.isArray(course.description) ? course.description : [course.description]).map((par, pIdx) => (
-                    <p key={pIdx} className="course-band-desc">{par}</p>
-                  ))}
+                  {course.quickFacts && (
+                    <ul className="course-quick-facts" aria-label="Resumo da formação">
+                      {course.quickFacts.map((fact) => (
+                        <li key={fact} className="course-quick-fact">{fact}</li>
+                      ))}
+                    </ul>
+                  )}
+
+                  <CourseDescription description={course.description} id={course.id} />
 
                   <div className="course-value-pillars">
                     <div className="course-pillars-heading-wrap">
                       <span className="course-pillars-heading">Diferenciais e Entrega da Formação:</span>
-                      <span className="course-pillars-line" aria-hidden="true" />
                     </div>
 
                     <div className="course-pillars-grid">
                       {course.pillars.map((pillar, pIdx) => (
                         <div key={pIdx} className="course-pillar-item">
-                          <span className="pillar-check-icon" aria-hidden="true">
-                            <CheckIcon className="w-3.5 h-3.5" />
-                          </span>
+                          <span className="pillar-num" aria-hidden="true">{String(pIdx + 1).padStart(2, "0")}</span>
                           <div className="pillar-text-group">
                             <h4 className="pillar-title">{pillar.title}</h4>
                             <p className="pillar-desc">{pillar.desc}</p>

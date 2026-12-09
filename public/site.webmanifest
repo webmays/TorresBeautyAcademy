@@ -1,0 +1,8 @@
+{
+  "name": "Torres Beauty Academy",
+  "short_name": "Torres Beauty",
+  "icons": [{ "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml" }],
+  "theme_color": "#1C1917",
+  "background_color": "#1C1917",
+  "display": "browser"
+}

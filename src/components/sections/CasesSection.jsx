@@ -141,6 +141,7 @@ export function CasesSection() {
   const [hasSwiped, setHasSwiped] = useState(false);
   const [reelEdges, setReelEdges] = useState({ start: true, end: false });
   const total = CASES_CONTENT.cards.length;
+  const hasVideos = CASES_CONTENT.videos.some((item) => item.src);
   const ctaUrl = `${CONTACT_INFO.whatsappRaw}?text=${encodeURIComponent(CASES_CONTENT.cta.prefilledMessage)}`;
 
   const closeLightbox = useCallback(() => setOpenItem(null), []);
@@ -248,6 +249,7 @@ export function CasesSection() {
         </div>
       </div>
 
+      {hasVideos && (
       <div className="results-reels-wrap reveal">
         <div
           ref={reelsRef}
@@ -262,6 +264,13 @@ export function CasesSection() {
           {CASES_CONTENT.videos.map((item, idx) => (
             <ReelCard key={item.id} item={item} label={idx + 1} onOpen={setOpenItem} />
           ))}
+        </div>
+
+        <div className="container">
+          <p className="results-reels-hint" aria-hidden="true">
+            {CASES_CONTENT.reelsSwipeHint}
+            <span className="results-swipe-arrow">→</span>
+          </p>
         </div>
 
         <div className="container results-reels-controls">
@@ -285,6 +294,7 @@ export function CasesSection() {
           </button>
         </div>
       </div>
+      )}
 
       <div
         ref={galleryRef}
@@ -302,7 +312,7 @@ export function CasesSection() {
             {item.image ? (
               <img
                 src={item.image}
-                alt={`${CASES_CONTENT.photoAlt} ${idx + 1}`}
+                alt={item.alt || `${CASES_CONTENT.photoAlt} ${idx + 1}`}
                 width={item.width}
                 height={item.height}
                 loading="lazy"
@@ -319,7 +329,7 @@ export function CasesSection() {
       </div>
 
       <div className="container results-nav reveal">
-        <span className={`results-swipe-hint ${hasSwiped ? "is-hidden" : ""}`} aria-hidden="true">
+        <span className="results-swipe-hint" aria-hidden="true">
           {CASES_CONTENT.swipeHint}
           <span className="results-swipe-arrow">→</span>
         </span>
