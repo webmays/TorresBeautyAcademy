@@ -705,3 +705,204 @@
     margin-bottom: 0.5rem;
   }
 }
+
+/* Coluna de fotos (cursos com fotos extras): preenche o espaço ao lado do texto */
+.course-band-media-single {
+  display: contents;
+}
+
+.course-band-media-col {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(2.5rem, 4vw, 3.25rem);
+  width: 100%;
+  max-width: 560px;
+  align-self: center;
+}
+
+.course-band-item.is-reversed .course-band-media-col {
+  order: 2;
+  margin-left: auto;
+}
+
+.course-band-media-col .course-band-media--extra {
+  height: auto;
+  max-height: none;
+  aspect-ratio: 2.2 / 1;
+}
+
+/* Em telas estreitas (uma coluna) as fotos extras ficam escondidas */
+@media (max-width: 992px) {
+  .course-band-media--extra {
+    display: none;
+  }
+}
+
+/* Foto que acompanha a altura do texto (sem vazio ao lado) em duas colunas */
+@media (min-width: 993px) {
+  .course-band-item.is-fill-height .course-band-inner {
+    align-items: stretch;
+  }
+
+  .course-band-item.is-fill-height .course-band-media {
+    height: auto;
+    max-height: none;
+    min-height: 520px;
+    aspect-ratio: auto;
+    align-self: stretch;
+  }
+}
+
+/* Tablet largo: foto mais alta, mas sem esticar demais (evita zoom excessivo) */
+@media (min-width: 993px) and (max-width: 1220px) {
+  .course-band-item.is-fill-height .course-band-media {
+    align-self: center;
+    min-height: 0;
+    height: 620px;
+    max-height: 620px;
+  }
+}
+
+@media (min-width: 993px) and (max-width: 1220px) {
+  .course-band-item.is-fill-height .course-band-inner {
+    padding-inline: 1.5rem;
+  }
+}
+
+/* Telas grandes: aproveita melhor a largura (menos faixa vazia nas laterais) */
+@media (min-width: 1400px) {
+  .course-band-item .course-band-inner {
+    max-width: min(1600px, 92vw);
+    grid-template-columns: minmax(560px, 680px) 1fr;
+    gap: clamp(3rem, 5vw, 6rem);
+  }
+
+  .course-band-item.is-reversed .course-band-inner {
+    grid-template-columns: 1fr minmax(560px, 680px);
+  }
+
+  .course-band-media {
+    max-width: 680px;
+  }
+
+  .course-band-body {
+    max-width: 920px;
+  }
+
+  .course-band-item.has-natural-media .course-band-inner {
+    grid-template-columns: minmax(0, 520px) 1fr;
+  }
+
+  .course-band-item.has-natural-media.is-reversed .course-band-inner {
+    grid-template-columns: 1fr minmax(0, 520px);
+  }
+
+  .course-band-item.has-natural-media .course-band-media {
+    max-width: 520px;
+  }
+}
+
+/* Brow Boost: foto grande, do mesmo tamanho da do Lash Lifting (duas colunas) */
+@media (min-width: 993px) {
+  .course-band-item.is-fill-height.has-natural-media .course-band-inner {
+    grid-template-columns: minmax(480px, 560px) 1fr;
+  }
+
+  .course-band-item.is-fill-height.has-natural-media.is-reversed .course-band-inner {
+    grid-template-columns: 1fr minmax(480px, 560px);
+  }
+
+  .course-band-item.is-fill-height.has-natural-media .course-band-media {
+    width: 100%;
+    max-width: 560px;
+    height: auto;
+    max-height: none;
+    min-height: 520px;
+    aspect-ratio: auto;
+    align-self: stretch;
+  }
+
+  .course-band-item.is-fill-height.has-natural-media .course-band-img {
+    object-position: center 18%;
+  }
+}
+
+@media (min-width: 993px) and (max-width: 1220px) {
+  .course-band-item.is-fill-height.has-natural-media .course-band-inner {
+    grid-template-columns: 440px 1fr;
+  }
+
+  .course-band-item.is-fill-height.has-natural-media.is-reversed .course-band-inner {
+    grid-template-columns: 1fr 440px;
+  }
+
+  .course-band-item.is-fill-height.has-natural-media .course-band-media {
+    max-width: 440px;
+    min-height: 0;
+    height: 620px;
+    max-height: 620px;
+    align-self: center;
+  }
+}
+
+@media (min-width: 1400px) {
+  .course-band-item.is-fill-height.has-natural-media .course-band-inner {
+    grid-template-columns: minmax(560px, 680px) 1fr;
+  }
+
+  .course-band-item.is-fill-height.has-natural-media.is-reversed .course-band-inner {
+    grid-template-columns: 1fr minmax(560px, 680px);
+  }
+
+  .course-band-item.is-fill-height.has-natural-media .course-band-media {
+    max-width: 680px;
+  }
+}
+
+/* Lash Lifting: fotos extras (antes/depois) só no tablet largo; no desktop a foto única já preenche */
+@media (min-width: 1221px) {
+  .course-band-media-col {
+    display: contents;
+  }
+  .course-band-media-col .course-band-media--extra {
+    display: none;
+  }
+}
+
+@media (min-width: 993px) and (max-width: 1220px) {
+  .course-band-media-col {
+    gap: 1.25rem;
+    align-self: center;
+  }
+  .course-band-media-col .course-band-media--extra {
+    display: block;
+    aspect-ratio: 1.7 / 1;
+  }
+  .course-band-item.is-fill-height .course-band-media-col .course-band-media:not(.course-band-media--extra) {
+    height: 620px;
+    max-height: 620px;
+    align-self: auto;
+  }
+}
+
+@media (min-width: 993px) and (max-width: 1220px) {
+  .course-band-item.is-fill-height .course-band-media-col .course-band-media--extra {
+    height: auto;
+    min-height: 0;
+    max-height: none;
+    aspect-ratio: 1.7 / 1;
+    align-self: auto;
+    flex: none;
+  }
+}
+
+/* Tablet largo (ex.: iPad Pro 13"): fotos únicas acompanham a altura do texto, sem vazio */
+@media (min-width: 993px) and (max-width: 1220px) {
+  .course-band-item.is-fill-height .course-band-media-single > .course-band-media {
+    height: auto;
+    min-height: 0;
+    max-height: none;
+    aspect-ratio: auto;
+    align-self: stretch;
+  }
+}

@@ -351,3 +351,15 @@
     height: 5.4rem;
   }
 }
+
+/* Evita linha cortada aparecendo abaixo das reticências */
+.images-bubble__text {
+  max-height: calc(3 * 1.32em);
+  overflow: hidden;
+}
+
+@media (max-width: 1023px) {
+  .images-bubble__text {
+    max-height: calc(3 * 1.3em);
+  }
+}

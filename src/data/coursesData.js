@@ -15,6 +15,7 @@ export const COURSES_LIST = [
     title: "Consultoria de Micropigmentação",
     headline: "Aprimoramento técnico e estratégico para profissionais da área",
     description: "Mentoria cirúrgica individualizada com Steffani Torres, voltada para profissionais da área que buscam aprimorar suas habilidades. Você envia suas dúvidas prévias para a criação de um plano sob medida, corrigindo erros práticos e alavancando seus resultados na micropigmentação.",
+    fillHeight: true,
     image: "/images/cursos/consultoria-micropigmentacao.webp",
     imagePosition: "center 4%",
     urgencyText: "Atendimento 100% Individual • Vagas Limitadas",
@@ -48,6 +49,7 @@ export const COURSES_LIST = [
     description: "Curso intensivo em 1 dia para formar especialistas em Brow Lamination. Domine a técnica que realça a essência única dos fios naturais com segurança, biossegurança e resultados duradouros que encantam clientes.",
     image: "/images/cursos/curso-browboost-v2.webp",
     imageRatio: "1400 / 2096",
+    fillHeight: true,
     urgencyText: "Turmas Reduzidas • Vagas Limitadas",
     quickFacts: ["Imersão intensiva", "1 dia", "Turmas reduzidas", "Vagas limitadas"],
     pillars: [
@@ -91,6 +93,11 @@ export const COURSES_LIST = [
       "Seja para começar ou expandir, seu próximo passo começa aqui!"
     ],
     image: "/images/cursos/curso-lashlifting.webp",
+    extraImages: [
+      { src: "/images/cursos/curso-lash-antes.webp", alt: "Cílios antes do Lash Lifting", position: "center 40%" },
+      { src: "/images/cursos/curso-lash-depois.webp", alt: "Cílios depois do Lash Lifting, curvatura e volume natural", position: "center 40%" }
+    ],
+    fillHeight: true,
     urgencyText: "Turmas Exclusivas • Vagas Limitadas",
     quickFacts: ["Teoria, prática e acompanhamento", "Turmas exclusivas", "Vagas limitadas"],
     pillars: [

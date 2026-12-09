@@ -76,23 +76,51 @@ export function CourseSection() {
           return (
             <article
               key={course.id}
-              className={`course-band-item ${isDarkTheme ? "is-dark-theme" : "is-light-theme"} ${isReversed ? "is-reversed" : ""} ${course.imageRatio ? "has-natural-media" : ""}`}
+              className={`course-band-item ${isDarkTheme ? "is-dark-theme" : "is-light-theme"} ${isReversed ? "is-reversed" : ""} ${course.imageRatio ? "has-natural-media" : ""} ${course.fillHeight ? "is-fill-height" : ""}`}
               id={`curso-${course.id}`}
             >
               <div className="container course-band-inner">
-                <div
-                  className="course-band-media"
-                  style={course.imageRatio ? { "--media-ratio": course.imageRatio } : undefined}
-                >
-                  <img
-                    src={course.image}
-                    alt={course.title}
-                    className="course-band-img"
-                    style={course.imagePosition ? { objectPosition: course.imagePosition } : undefined}
-                    loading="lazy"
-                    decoding="async"
-                  />
-                  <div className="course-media-overlay-subtle" />
+                <div className={course.extraImages ? "course-band-media-col" : "course-band-media-single"}>
+                  {course.extraImages?.[0] && (
+                    <div className="course-band-media course-band-media--extra">
+                      <img
+                        src={course.extraImages[0].src}
+                        alt={course.extraImages[0].alt}
+                        className="course-band-img"
+                        style={course.extraImages[0].position ? { objectPosition: course.extraImages[0].position } : undefined}
+                        loading="lazy"
+                        decoding="async"
+                      />
+                    </div>
+                  )}
+
+                  <div
+                    className="course-band-media"
+                    style={course.imageRatio ? { "--media-ratio": course.imageRatio } : undefined}
+                  >
+                    <img
+                      src={course.image}
+                      alt={course.title}
+                      className="course-band-img"
+                      style={course.imagePosition ? { objectPosition: course.imagePosition } : undefined}
+                      loading="lazy"
+                      decoding="async"
+                    />
+                    <div className="course-media-overlay-subtle" />
+                  </div>
+
+                  {course.extraImages?.[1] && (
+                    <div className="course-band-media course-band-media--extra">
+                      <img
+                        src={course.extraImages[1].src}
+                        alt={course.extraImages[1].alt}
+                        className="course-band-img"
+                        style={course.extraImages[1].position ? { objectPosition: course.extraImages[1].position } : undefined}
+                        loading="lazy"
+                        decoding="async"
+                      />
+                    </div>
+                  )}
                 </div>
 
                 <div className="course-band-body">
